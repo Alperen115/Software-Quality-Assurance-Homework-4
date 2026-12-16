@@ -1,0 +1,134 @@
+"""
+SENG 311 Homework 4 — Part 2 Main Orchestrator (Alperen & Ahmet).
+
+Usage:
+  1. Live end-to-end run (after Ahmet's scrapers are merged):
+       python main.py
+       python main.py --query "Gaming Laptop"
+
+  2. Stage 2 run with shared mock dataset + live ChatGPT API (requires OPENAI_API_KEY in .env):
+       python main.py --query "Gaming Laptop" --use-mock
+
+  3. Offline layout preview (no scraping, no OpenAI API call):
+       python main.py --query "Gaming Laptop" --use-mock --offline-demo
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from analytics.ai_analyzer import (
+    analyze_products_with_ai,
+    build_deterministic_fallback_analysis,
+)
+from analytics.data_processor import load_and_process_products
+from analytics.report_generator import generate_comparison_report
+from scrapers.runner import collect_products
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Automated Web-Based Product Comparison System (Selenium + Pandas + ChatGPT)"
+    )
+    parser.add_argument(
+        "--query",
+        type=str,
+        default=None,
+        help='Product name or category to search (e.g., "Gaming Laptop").',
+    )
+    parser.add_argument(
+        "--input-json",
+        type=str,
+        default=None,
+        help="Optional explicit path to a scraped product JSON file.",
+    )
+    parser.add_argument(
+        "--use-mock",
+        action="store_true",
+        help="Use data/mock_products.json instead of running live Selenium scrapers.",
+    )
+    parser.add_argument(
+        "--offline-demo",
+        action="store_true",
+        help="Use deterministic offline analysis preview instead of calling OpenAI API.",
+    )
+    parser.add_argument(
+        "--no-pdf",
+        action="store_true",
+        help="Skip optional PDF export and generate HTML report only.",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+
+    # Step 1: User Input (Requirement 1)
+    keyword = (args.query or "").strip()
+    if not keyword:
+        keyword = input("Enter a product name or category (e.g., Gaming Laptop): ").strip()
+    if len(keyword) < 2:
+        print("[ERROR] Please enter a valid product name or category (at least 2 characters).")
+        return 1
+
+    # Step 2 & 3: Data Collection (Requirements 2 & 3 — Ahmet) or Mock Contract
+    if args.input_json:
+        json_path = Path(args.input_json)
+        print(f"[1/4] Loading explicit product JSON: {json_path}")
+    elif args.use_mock:
+        json_path = BASE_DIR / "data" / "mock_products.json"
+        print(f"[1/4] Using shared mock contract dataset: {json_path}")
+    else:
+        print(f"[1/4] Searching e-commerce sites with Selenium for: '{keyword}' ...")
+        json_path = collect_products(keyword, output_json=BASE_DIR / "data" / "raw_products.json")
+
+    # Step 4: Pandas Data Processing & Missing-Value Handling (Requirement 4 — Alperen)
+    print("[2/4] Processing product data into structured Pandas DataFrame...")
+    dataset = load_and_process_products(json_path, export_csv=True)
+    effective_keyword = args.query.strip() if args.query else dataset.metadata["search_keyword"]
+
+    print(
+        f"      -> Valid products: {dataset.stats['valid_product_count']} "
+        f"(raw: {dataset.stats['total_raw_records']}, "
+        f"duplicates removed: {dataset.stats['duplicates_removed']}, "
+        f"missing ratings preserved as NaN: {dataset.stats['missing_rating_count']})"
+    )
+    print(
+        f"      -> Price range: {dataset.stats['min_price_display']} "
+        f"to {dataset.stats['max_price_display']} "
+        f"(avg: {dataset.stats['avg_price_display']})"
+    )
+
+    # Step 5: AI-Based Analysis (Requirement 5 — Alperen)
+    if args.offline_demo:
+        print("[3/4] Running offline deterministic preview analyzer (--offline-demo)...")
+        ai_result = build_deterministic_fallback_analysis(effective_keyword, dataset.df, dataset.stats)
+    else:
+        print("[3/4] Sending cleaned product dataset to OpenAI ChatGPT API...")
+        ai_result = analyze_products_with_ai(effective_keyword, dataset.df, dataset.stats)
+
+    # Step 6: Automated Report Generation + Optional PDF (Requirement 6 — Alperen)
+    print("[4/4] Generating automated comparison report (HTML + PDF)...")
+    html_path, pdf_path = generate_comparison_report(
+        keyword=effective_keyword,
+        df=dataset.df,
+        stats=dataset.stats,
+        ai_analysis=ai_result,
+        metadata=dataset.metadata,
+        output_dir=BASE_DIR / "output",
+        export_pdf=not args.no_pdf,
+    )
+
+    print("\n=== PIPELINE COMPLETED SUCCESSFULLY ===")
+    print(f"  CSV Dataset : {dataset.csv_path}")
+    print(f"  HTML Report : {html_path}")
+    print(f"  PDF Report  : {pdf_path if pdf_path else 'Skipped / browser unavailable'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

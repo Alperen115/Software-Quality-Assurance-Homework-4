@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Product Comparison Report — Gaming Laptop</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 13mm 12mm 15mm 12mm;
+      @bottom-left {
+        content: "SENG 311 Homework 4 — Automated Product Comparison System";
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748B;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " / " counter(pages);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #334155;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.48;
+      color: #1E293B;
+      background: #F1F5F9;
+    }
+
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .report-container { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; }
+    }
+
+    .report-container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 26px 28px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0F766E 100%);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 7.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 6px 0;
+      font-size: 19pt;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 8.5pt;
+      color: #DBEAFE;
+    }
+    .hero-meta strong { color: #FFFFFF; }
+
+    h2.sec-title {
+      font-size: 12.2pt;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 18px 0 9px 0;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #1E3A8A;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 21px;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-size: 8.4pt;
+      font-weight: 800;
+    }
+
+    .keyword-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 12px 15px;
+      page-break-inside: avoid;
+    }
+    .keyword-value {
+      font-size: 14pt;
+      font-weight: 800;
+      color: #1E3A8A;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 10px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .kpi-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #1E3A8A;
+      border-radius: 7px;
+      padding: 9px 11px;
+    }
+    .kpi-card.green { border-top-color: #059669; background: #F4FDF9; }
+    .kpi-card.amber { border-top-color: #D97706; background: #FFFBEB; }
+    .kpi-card.blue  { border-top-color: #2563EB; background: #F8FAFF; }
+    .kpi-num { font-size: 12.2pt; font-weight: 800; color: #0F172A; }
+    .kpi-label { font-size: 7.8pt; font-weight: 700; color: #475569; margin-top: 2px; }
+    .kpi-sub { font-size: 7.3pt; color: #64748B; margin-top: 2px; }
+
+    .audit-bar {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 8.3pt;
+      color: #334155;
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 8.2pt;
+    }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; break-inside: avoid; }
+    th {
+      background: #1E293B;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 6.5px 7px;
+      border: 1px solid #1E293B;
+      font-size: 8pt;
+      font-weight: 700;
+    }
+    td {
+      padding: 6px 7px;
+      border: 1px solid #CBD5E1;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    td.center, th.center { text-align: center; }
+
+    .badge {
+      display: inline-block;
+      padding: 1.5px 6.5px;
+      border-radius: 999px;
+      font-size: 7.1pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-cheapest { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+    .badge-rated    { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .badge-site     { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .badge-missing  { background: #FFF1F2; color: #9F1239; border: 1px solid #FECDD3; }
+    .badge-complete { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .badge-ai       { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin: 8px 0 11px 0;
+    }
+    .insight-card {
+      border-radius: 8px;
+      padding: 11px 13px;
+      border: 1px solid #CBD5E1;
+      page-break-inside: avoid;
+    }
+    .insight-card.cheapest {
+      background: #F3FDF8;
+      border-color: #6EE7B7;
+      border-left: 4px solid #059669;
+    }
+    .insight-card.highest {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      border-left: 4px solid #D97706;
+    }
+    .insight-title {
+      font-size: 8.4pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .insight-card.cheapest .insight-title { color: #065F46; }
+    .insight-card.highest .insight-title { color: #92400E; }
+    .insight-product {
+      font-size: 9.8pt;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+
+    .comparison-panel {
+      background: #F8FAFF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin: 9px 0 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 9px 0 12px 0;
+    }
+    .rec-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 3.5px solid #2563EB;
+      border-radius: 8px;
+      padding: 10px 12px;
+      page-break-inside: avoid;
+    }
+    .rec-card.rank-1 { border-top-color: #1D4ED8; }
+    .rec-card.rank-2 { border-top-color: #059669; }
+    .rec-card.rank-3 { border-top-color: #7C3AED; }
+    .rec-rank {
+      font-size: 7.4pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #1E40AF;
+      margin-bottom: 4px;
+    }
+    .rec-card.rank-2 .rec-rank { color: #047857; }
+    .rec-card.rank-3 .rec-rank { color: #6D28D9; }
+    .rec-name {
+      font-size: 9pt;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .rec-meta {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .rec-reason {
+      font-size: 8.1pt;
+      color: #475569;
+      margin: 0;
+    }
+
+    .conclusion-box {
+      background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+      border: 1.5px solid #93C5FD;
+      border-radius: 9px;
+      padding: 13px 16px;
+      page-break-inside: avoid;
+    }
+    .conclusion-box p {
+      margin: 0;
+      font-size: 9.3pt;
+      color: #0F172A;
+    }
+
+    a { color: #1D4ED8; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .muted { color: #64748B; font-size: 8pt; }
+  </style>
+</head>
+<body>
+<div class="report-container">
+
+  <!-- HEADER -->
+  <header class="hero">
+    <span class="hero-kicker">SENG 311 • Automated Web-Based Product Comparison Report</span>
+    <h1>Intelligent E-Commerce Comparison &amp; Recommendation Report</h1>
+    <div class="hero-meta">
+      <span><strong>Generated At:</strong> 2026-12-16 20:33:13</span>
+      <span><strong>E-Commerce Sites:</strong> Hepsiburada, N11, Vatan Bilgisayar</span>
+      <span><strong>Products Analyzed:</strong> 12</span>
+      <span><strong>AI Engine:</strong> Offline Deterministic Preview (Set OPENAI_API_KEY in .env for Live ChatGPT)</span>
+    </div>
+  </header>
+
+  <!-- SECTION 1: USER'S ORIGINAL SEARCH KEYWORD -->
+  <h2 class="sec-title"><span class="sec-num">01</span> User's Original Search Keyword</h2>
+  <div class="keyword-box">
+    <div>
+      <div class="muted" style="text-transform:uppercase; font-weight:700;">Original Query Entered by User</div>
+      <div class="keyword-value">"Gaming Laptop"</div>
+    </div>
+    <div style="text-align:right;">
+      <span class="badge badge-ai">Offline Deterministic Preview (Set OPENAI_API_KEY in .env for Live ChatGPT)</span><br>
+      <span class="muted">Collected across 3 e-commerce platforms</span>
+    </div>
+  </div>
+
+  <!-- SECTION 2: COLLECTED PRODUCT INFORMATION -->
+  <h2 class="sec-title"><span class="sec-num">02</span> Collected Product Information &amp; Pandas Data Summary</h2>
+  <div class="kpi-grid">
+    <div class="kpi-card blue">
+      <div class="kpi-num">12 Products</div>
+      <div class="kpi-label">Cleaned Dataset Size</div>
+      <div class="kpi-sub">Raw: 13 | Deduplicated: 1</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-num">24.999,00 TL</div>
+      <div class="kpi-label">Cheapest Price</div>
+      <div class="kpi-sub">Vatan Bilgisayar</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">40.520,03 TL</div>
+      <div class="kpi-label">Average Price</div>
+      <div class="kpi-sub">Median: 37.774,50 TL</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-num">62.999,00 TL</div>
+      <div class="kpi-label">Most Expensive Price</div>
+      <div class="kpi-sub">Mean Rating: 4.59 / 5.0</div>
+    </div>
+  </div>
+
+  <div class="audit-bar">
+    <strong>Pandas Missing-Value &amp; Quality Audit:</strong>
+    Invalid-price rows dropped: <strong>0</strong> &nbsp;|&nbsp;
+    Duplicate records removed: <strong>1</strong> &nbsp;|&nbsp;
+    Products missing rating (preserved as <code>NaN</code>): <strong>2</strong> &nbsp;|&nbsp;
+    Products missing review count (preserved as <code>pd.NA</code>): <strong>3</strong>.
+    <em>Missing values are never zero-filled so statistical averages and AI reasoning remain accurate.</em>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>E-Commerce Website</th>
+        <th class="center">Products Collected</th>
+        <th class="num">Lowest Price</th>
+        <th class="num">Average Price</th>
+        <th class="num">Highest Price</th>
+        <th class="center">Average Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><span class="badge badge-site">Hepsiburada</span></td>
+        <td class="center"><strong>4</strong></td>
+        <td class="num">27.899,00 TL</td>
+        <td class="num">38.049,22 TL</td>
+        <td class="num">46.799,00 TL</td>
+        <td class="center">4.70 / 5.0</td>
+      </tr>
+      
+      <tr>
+        <td><span class="badge badge-site">N11</span></td>
+        <td class="center"><strong>4</strong></td>
+        <td class="num">30.499,00 TL</td>
+        <td class="num">40.561,88 TL</td>
+        <td class="num">58.499,50 TL</td>
+        <td class="center">4.50 / 5.0</td>
+      </tr>
+      
+      <tr>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td class="center"><strong>4</strong></td>
+        <td class="num">24.999,00 TL</td>
+        <td class="num">42.949,00 TL</td>
+        <td class="num">62.999,00 TL</td>
+        <td class="center">4.60 / 5.0</td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  <!-- SECTION 3: PRODUCT COMPARISON TABLE -->
+  <h2 class="sec-title"><span class="sec-num">03</span> Product Comparison Table (Sorted by Price)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:4%;" class="center">#</th>
+        <th style="width:13%;">Website</th>
+        <th style="width:36%;">Product Name</th>
+        <th style="width:14%;" class="num">Price</th>
+        <th style="width:10%;" class="center">Rating</th>
+        <th style="width:9%;" class="center">Reviews</th>
+        <th style="width:8%;" class="center">Status</th>
+        <th style="width:6%;" class="center">Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="center">1</td>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td>
+          <strong>Lenovo IdeaPad Gaming 3 Ryzen 5 7535HS 16GB 512GB RTX2050 15.6</strong>
+          
+            <br><span class="badge badge-cheapest">CHEAPEST</span>
+          
+          
+        </td>
+        <td class="num"><strong>24.999,00 TL</strong></td>
+        <td class="center">4.3 / 5.0</td>
+        <td class="center">41</td>
+        <td class="center">
+          
+            <span class="badge badge-complete">Complete</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.vatanbilgisayar.com/lenovo-ideapad-gaming-3-mock-9" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">2</td>
+        <td><span class="badge badge-site">Hepsiburada</span></td>
+        <td>
+          <strong>MSI Thin 15 B12UC-1478XTR Intel Core i5-12450H 16GB 512GB RTX3050</strong>
+          
+          
+        </td>
+        <td class="num"><strong>27.899,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.hepsiburada.com/msi-thin-15-rtx3050-mock-4" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">3</td>
+        <td><span class="badge badge-site">N11</span></td>
+        <td>
+          <strong>Casper Excalibur G870 Intel Core i5-12450H 16GB 500GB RTX4050</strong>
+          
+          
+        </td>
+        <td class="num"><strong>30.499,00 TL</strong></td>
+        <td class="center">4.2 / 5.0</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.n11.com/urun/casper-excalibur-g870-mock-8" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">4</td>
+        <td><span class="badge badge-site">N11</span></td>
+        <td>
+          <strong>Monster Abra A5 V20.4 Intel Core i5-12450H 16GB 500GB RTX4050 15.6</strong>
+          
+          
+        </td>
+        <td class="num"><strong>31.999,00 TL</strong></td>
+        <td class="center">4.4 / 5.0</td>
+        <td class="center">185</td>
+        <td class="center">
+          
+            <span class="badge badge-complete">Complete</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.n11.com/urun/monster-abra-a5-v20-4-mock-6" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">5</td>
+        <td><span class="badge badge-site">Hepsiburada</span></td>
+        <td>
+          <strong>Lenovo LOQ 15IAX9 Intel Core i5-12450HX 16GB 512GB RTX4050 15.6 FHD</strong>
+          
+          
+        </td>
+        <td class="num"><strong>33.499,90 TL</strong></td>
+        <td class="center">4.6 / 5.0</td>
+        <td class="center">132</td>
+        <td class="center">
+          
+            <span class="badge badge-complete">Complete</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.hepsiburada.com/lenovo-loq-15iax9-rtx4050-mock-2" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">6</td>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td>
+          <strong>Acer Nitro V 15 ANV15-51 Intel Core i5-13420H 16GB 512GB RTX4050</strong>
+          
+          
+        </td>
+        <td class="num"><strong>34.299,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.vatanbilgisayar.com/acer-nitro-v-15-rtx4050-mock-11" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">7</td>
+        <td><span class="badge badge-site">N11</span></td>
+        <td>
+          <strong>Acer Nitro 5 AN515-58 Intel Core i7-12650H 16GB 512GB RTX4060 15.6 FHD</strong>
+          
+          
+        </td>
+        <td class="num"><strong>41.250,00 TL</strong></td>
+        <td class="center">4.5 / 5.0</td>
+        <td class="center">67</td>
+        <td class="center">
+          
+            <span class="badge badge-complete">Complete</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.n11.com/urun/acer-nitro-5-an515-58-rtx4060-mock-5" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">8</td>
+        <td><span class="badge badge-site">Hepsiburada</span></td>
+        <td>
+          <strong>ASUS TUF Gaming A15 FA507NV Ryzen 7 7735HS 16GB 512GB RTX4060 15.6 FHD 144Hz</strong>
+          
+          
+        </td>
+        <td class="num"><strong>43.999,00 TL</strong></td>
+        <td class="center">4.8 / 5.0</td>
+        <td class="center">214</td>
+        <td class="center">
+          
+            <span class="badge badge-complete">Complete</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.hepsiburada.com/asus-tuf-gaming-a15-rtx4060-mock-1" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">9</td>
+        <td><span class="badge badge-site">Hepsiburada</span></td>
+        <td>
+          <strong>HP Victus 16-R1057NT Intel Core i5-14500HX 16GB 1TB RTX4060 16.1 FHD</strong>
+          
+          
+        </td>
+        <td class="num"><strong>46.799,00 TL</strong></td>
+        <td class="center">4.7 / 5.0</td>
+        <td class="center">89</td>
+        <td class="center">
+          
+            <span class="badge badge-complete">Complete</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.hepsiburada.com/hp-victus-16-r1057nt-mock-3" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">10</td>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td>
+          <strong>Dell Gaming G15 5530 Intel Core i7-13650HX 16GB 1TB RTX4060 15.6</strong>
+          
+          
+        </td>
+        <td class="num"><strong>49.499,00 TL</strong></td>
+        <td class="center">4.7 / 5.0</td>
+        <td class="center">76</td>
+        <td class="center">
+          
+            <span class="badge badge-complete">Complete</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.vatanbilgisayar.com/dell-gaming-g15-5530-mock-12" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">11</td>
+        <td><span class="badge badge-site">N11</span></td>
+        <td>
+          <strong>ASUS ROG Strix G16 G614JV Intel Core i7-13650HX 16GB 1TB RTX4060</strong>
+          
+          
+            <span class="badge badge-rated">HIGHEST RATED</span>
+          
+        </td>
+        <td class="num"><strong>58.499,50 TL</strong></td>
+        <td class="center">4.9 / 5.0</td>
+        <td class="center">94</td>
+        <td class="center">
+          
+            <span class="badge badge-complete">Complete</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.n11.com/urun/asus-rog-strix-g16-rtx4060-mock-7" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">12</td>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td>
+          <strong>MSI Katana 15 B13VGK Intel Core i7-13620H 16GB 1TB RTX4070 15.6</strong>
+          
+          
+        </td>
+        <td class="num"><strong>62.999,00 TL</strong></td>
+        <td class="center">4.8 / 5.0</td>
+        <td class="center">53</td>
+        <td class="center">
+          
+            <span class="badge badge-complete">Complete</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.vatanbilgisayar.com/msi-katana-15-rtx4070-mock-10" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  <!-- SECTION 4: AI-GENERATED RECOMMENDATIONS -->
+  <h2 class="sec-title"><span class="sec-num">04</span> AI-Generated Analysis &amp; Recommendations</h2>
+
+  <div class="two-col">
+    <div class="insight-card cheapest">
+      <div class="insight-title">1. Identification of the Cheapest Product</div>
+      <div class="insight-product">Lenovo IdeaPad Gaming 3 Ryzen 5 7535HS 16GB 512GB RTX2050 15.6</div>
+      <div style="margin-bottom:6px;">
+        <span class="badge badge-site">Vatan Bilgisayar</span>
+        <span class="badge badge-cheapest">24.999,00 TL</span>
+      </div>
+      <p style="margin:0; font-size:8.4pt; color:#334155;">Listed on Vatan Bilgisayar at 24.999,00 TL, this is the most affordable option among the 12 analyzed 'Gaming Laptop' products. It sits well below the dataset average of 40.520,03 TL (rating: 4.3 / 5.0, reviews: 41).</p>
+    </div>
+
+    <div class="insight-card highest">
+      <div class="insight-title">2. Identification of the Highest-Rated Product</div>
+      <div class="insight-product">ASUS ROG Strix G16 G614JV Intel Core i7-13650HX 16GB 1TB RTX4060</div>
+      <div style="margin-bottom:6px;">
+        <span class="badge badge-site">N11</span>
+        <span class="badge badge-rated">Rating: 4.9 / 5.0</span>
+        <span class="muted">(94 reviews)</span>
+      </div>
+      <p style="margin:0; font-size:8.4pt; color:#334155;">Achieving 4.9 / 5.0 across 94 customer reviews on N11, this product leads overall buyer satisfaction. Its price (58.499,50 TL) reflects its strong customer confidence.</p>
+    </div>
+  </div>
+
+  <div class="comparison-panel">
+    <div style="font-size:8.6pt; font-weight:800; color:#1E40AF; text-transform:uppercase; margin-bottom:4px;">
+      3. Comparison of Price and Customer Ratings
+    </div>
+    <p style="margin:0; font-size:8.7pt; color:#1E293B;">Across 3 e-commerce platforms and 12 valid listings for 'Gaming Laptop', prices span from 24.999,00 TL to 62.999,00 TL (average: 40.520,03 TL, median: 37.774,50 TL). Higher-priced models generally correlate with stronger ratings (mean rating excluding missing data: 4.59 / 5.0), while mid-range options deliver competitive satisfaction at significantly lower cost. Notably, 2 product(s) lacked customer ratings and were appropriately preserved as unavailable (NaN) rather than zero-imputed so averages remain unbiased.</p>
+  </div>
+
+  <div style="page-break-inside: avoid; break-inside: avoid;">
+    <div style="font-size:8.8pt; font-weight:800; color:#0F172A; margin:10px 0 4px 0; page-break-after: avoid; break-after: avoid;">
+      4. Three Recommended Products with Explanations
+    </div>
+    <div class="rec-grid">
+      
+      <div class="rec-card rank-1">
+        <div class="rec-rank">#1 • Best Overall Value (Price/Performance)</div>
+        <div class="rec-name">Monster Abra A5 V20.4 Intel Core i5-12450H 16GB 500GB RTX4050 15.6</div>
+        <div class="rec-meta">N11 &nbsp;|&nbsp; 31.999,00 TL &nbsp;|&nbsp; ★ 4.4 / 5.0</div>
+        <p class="rec-reason">Delivers an optimal balance between competitive pricing (31.999,00 TL), high customer satisfaction (4.4 / 5.0), and verified review volume (185 reviews) on N11.</p>
+      </div>
+      
+      <div class="rec-card rank-2">
+        <div class="rec-rank">#2 • Best Budget Choice</div>
+        <div class="rec-name">Lenovo IdeaPad Gaming 3 Ryzen 5 7535HS 16GB 512GB RTX2050 15.6</div>
+        <div class="rec-meta">Vatan Bilgisayar &nbsp;|&nbsp; 24.999,00 TL &nbsp;|&nbsp; ★ 4.3 / 5.0</div>
+        <p class="rec-reason">Ideal for cost-sensitive shoppers looking to stay far below the 40.520,03 TL market average while still choosing a listed product from Vatan Bilgisayar.</p>
+      </div>
+      
+      <div class="rec-card rank-3">
+        <div class="rec-rank">#3 • Best Premium / Top-Rated Choice</div>
+        <div class="rec-name">ASUS ROG Strix G16 G614JV Intel Core i7-13650HX 16GB 1TB RTX4060</div>
+        <div class="rec-meta">N11 &nbsp;|&nbsp; 58.499,50 TL &nbsp;|&nbsp; ★ 4.9 / 5.0</div>
+        <p class="rec-reason">Stands out with 4.9 / 5.0 customer rating and 94 reviews on N11, making it the top pick when maximum reliability and customer satisfaction outweigh upfront price.</p>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- SECTION 5: FINAL CONCLUSION -->
+  <h2 class="sec-title"><span class="sec-num">05</span> Final Conclusion</h2>
+  <div class="conclusion-box">
+    <p>For most buyers searching for 'Gaming Laptop', Monster Abra A5 V20.4 Intel Core i5-12450H 16GB 500GB RTX4050 15.6 (31.999,00 TL on N11) offers the strongest overall price-to-rating balance. Budget-focused buyers can minimize spend with Lenovo IdeaPad Gaming 3 Ryzen 5 7535HS 16GB 512GB RTX2050 15.6 (24.999,00 TL), whereas quality-first buyers should select ASUS ROG Strix G16 G614JV Intel Core i7-13650HX 16GB 1TB RTX4060 (4.9 / 5.0).</p>
+  </div>
+
+</div>
+</body>
+</html>
