@@ -1,0 +1,54 @@
+# =========================
+# Secrets & Environment
+# =========================
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# =========================
+# Java / Maven / TestNG
+# =========================
+target/
+test-output/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# =========================
+# Python / Virtual Envs
+# =========================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# =========================
+# IDEs & OS Files
+# =========================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Generated Runtime Artifacts (optional keep via ! if committed)
+# =========================
+# Uncomment if you don't want to track raw runtime dumps:
+# part2-python-ai-comparator/data/raw_products.json
