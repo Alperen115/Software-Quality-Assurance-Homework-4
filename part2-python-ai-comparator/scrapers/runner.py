@@ -15,7 +15,7 @@ from scrapers.site4_backup_scraper import BackupScraper
 log = logging.getLogger("runner")
 
 
-def collect_products(keyword: str, headless: bool = False) -> Path:
+def collect_products(keyword: str, output_json: str | Path | None = None, headless: bool = False) -> Path:
     scrapers = [Site1Scraper(headless), Site2Scraper(headless), Site3Scraper(headless)]
     backup = BackupScraper(headless)
     products: list[dict] = []
@@ -52,6 +52,8 @@ def collect_products(keyword: str, headless: bool = False) -> Path:
     tz = timezone(timedelta(hours=3))
     payload = {"search_keyword": keyword, "collected_at": datetime.now(tz).isoformat(timespec="seconds"),
                "sites_searched": searched, "screenshots": shots, "products": products}
-    config.RAW_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    log.info("raw_products.json yazıldı: %s", config.RAW_JSON)
-    return config.RAW_JSON
+    out = Path(output_json) if output_json else config.RAW_JSON
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    log.info("raw_products.json yazıldı: %s", out)
+    return out

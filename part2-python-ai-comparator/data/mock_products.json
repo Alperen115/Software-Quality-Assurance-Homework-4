@@ -1,137 +1,120 @@
 {
   "search_keyword": "Gaming Laptop",
-  "collected_at": "2026-12-18T14:30:00+03:00",
+  "collected_at": "2026-12-16T20:20:00+03:00",
   "sites_searched": [
+    "Hepsiburada",
     "N11",
-    "Vatan Bilgisayar",
-    "Teknosa"
+    "Vatan Bilgisayar"
   ],
   "screenshots": [
-    "screenshots/n11_results.png",
-    "screenshots/vatan_results.png",
-    "screenshots/teknosa_results.png"
+    "screenshots/hepsiburada_search.png",
+    "screenshots/n11_search.png",
+    "screenshots/vatan_search.png"
   ],
-  "_note": "MOCK VERİ: geliştirme/yedek amaçlıdır; gerçek scraping çıktısı değildir.",
   "products": [
     {
-      "source_site": "N11",
-      "product_name": "ASUS TUF Gaming F15 i5-12500H 16GB 512GB RTX4050",
-      "price_raw": "42.999,00 TL",
-      "rating": 4.7,
-      "review_count": 148,
-      "product_url": "https://www.n11.com/urun/asus-tuf-f15-rtx4050-1001"
-    },
-    {
-      "source_site": "N11",
-      "product_name": "Lenovo LOQ 15IRH8 i5-12450H 16GB 512GB RTX4050",
-      "price_raw": "36.499 TL",
-      "rating": 4.5,
-      "review_count": 92,
-      "product_url": "https://www.n11.com/urun/lenovo-loq-15-rtx4050-1002"
-    },
-    {
-      "source_site": "N11",
-      "product_name": "MSI Thin GF63 i5-12450H 16GB 512GB RTX4050",
-      "price_raw": "34.999,90 TL",
-      "rating": null,
-      "review_count": null,
-      "product_url": "https://www.n11.com/urun/msi-thin-gf63-1003"
-    },
-    {
-      "source_site": "N11",
-      "product_name": "Monster Abra A5 V19.2 i7-12700H 16GB 1TB RTX4060",
-      "price_raw": "47.499,00 TL",
-      "rating": 4.2,
-      "review_count": 35,
-      "product_url": "https://www.n11.com/urun/monster-abra-a5-1004"
-    },
-    {
-      "source_site": "N11",
-      "product_name": "HP Victus 15-fa1013nt i5-12450H 16GB 512GB RTX3050",
-      "price_raw": "33.299₺",
-      "rating": 4.4,
-      "review_count": 61,
-      "product_url": "https://www.n11.com/urun/hp-victus-15-1005"
-    },
-    {
-      "source_site": "Vatan Bilgisayar",
-      "product_name": "ASUS TUF Gaming A15 Ryzen 7 7735HS 16GB 512GB RTX4060",
-      "price_raw": "44.999,00 TL",
+      "source_site": "Hepsiburada",
+      "product_name": "ASUS TUF Gaming A15 FA507NV Ryzen 7 7735HS 16GB 512GB RTX4060 15.6 FHD 144Hz",
+      "price_raw": "43.999,00 TL",
       "rating": 4.8,
-      "review_count": 203,
-      "product_url": "https://www.vatanbilgisayar.com/asus-tuf-a15-rtx4060-2001"
+      "review_count": 214,
+      "product_url": "https://www.hepsiburada.com/asus-tuf-gaming-a15-rtx4060-mock-1"
     },
     {
-      "source_site": "Vatan Bilgisayar",
-      "product_name": "Lenovo LOQ 15IRH8 i5-12450H 16GB 512GB RTX4050",
-      "price_raw": "37.299,00 TL",
+      "source_site": "Hepsiburada",
+      "product_name": "Lenovo LOQ 15IAX9 Intel Core i5-12450HX 16GB 512GB RTX4050 15.6 FHD",
+      "price_raw": "33.499,90 TL",
       "rating": 4.6,
-      "review_count": 77,
-      "product_url": "https://www.vatanbilgisayar.com/lenovo-loq-15-2002"
+      "review_count": 132,
+      "product_url": "https://www.hepsiburada.com/lenovo-loq-15iax9-rtx4050-mock-2"
     },
     {
-      "source_site": "Vatan Bilgisayar",
-      "product_name": "MSI Cyborg 15 A12VF i7-12650H 16GB 512GB RTX4060",
-      "price_raw": "45.999,00 TL",
+      "source_site": "Hepsiburada",
+      "product_name": "HP Victus 16-R1057NT Intel Core i5-14500HX 16GB 1TB RTX4060 16.1 FHD",
+      "price_raw": "46.799,00 TL",
+      "rating": 4.7,
+      "review_count": 89,
+      "product_url": "https://www.hepsiburada.com/hp-victus-16-r1057nt-mock-3"
+    },
+    {
+      "source_site": "Hepsiburada",
+      "product_name": "MSI Thin 15 B12UC-1478XTR Intel Core i5-12450H 16GB 512GB RTX3050",
+      "price_raw": "27.899,00 TL",
       "rating": null,
       "review_count": null,
-      "product_url": "https://www.vatanbilgisayar.com/msi-cyborg-15-2003"
+      "product_url": "https://www.hepsiburada.com/msi-thin-15-rtx3050-mock-4"
+    },
+    {
+      "source_site": "N11",
+      "product_name": "Acer Nitro 5 AN515-58 Intel Core i7-12650H 16GB 512GB RTX4060 15.6 FHD",
+      "price_raw": "41.250 TL",
+      "rating": 4.5,
+      "review_count": 67,
+      "product_url": "https://www.n11.com/urun/acer-nitro-5-an515-58-rtx4060-mock-5"
+    },
+    {
+      "source_site": "N11",
+      "product_name": "Monster Abra A5 V20.4 Intel Core i5-12450H 16GB 500GB RTX4050 15.6",
+      "price_raw": "31.999,00 TL",
+      "rating": 4.4,
+      "review_count": 185,
+      "product_url": "https://www.n11.com/urun/monster-abra-a5-v20-4-mock-6"
+    },
+    {
+      "source_site": "N11",
+      "product_name": "ASUS ROG Strix G16 G614JV Intel Core i7-13650HX 16GB 1TB RTX4060",
+      "price_raw": "58.499,50 TL",
+      "rating": 4.9,
+      "review_count": 94,
+      "product_url": "https://www.n11.com/urun/asus-rog-strix-g16-rtx4060-mock-7"
+    },
+    {
+      "source_site": "N11",
+      "product_name": "Casper Excalibur G870 Intel Core i5-12450H 16GB 500GB RTX4050",
+      "price_raw": "30.499 TL",
+      "rating": 4.2,
+      "review_count": null,
+      "product_url": "https://www.n11.com/urun/casper-excalibur-g870-mock-8"
     },
     {
       "source_site": "Vatan Bilgisayar",
-      "product_name": "Acer Nitro V15 i5-13420H 16GB 512GB RTX4050",
-      "price_raw": "38.999,00 TL",
+      "product_name": "Lenovo IdeaPad Gaming 3 Ryzen 5 7535HS 16GB 512GB RTX2050 15.6",
+      "price_raw": "24.999,00 TL",
       "rating": 4.3,
-      "review_count": 54,
-      "product_url": "https://www.vatanbilgisayar.com/acer-nitro-v15-2004"
+      "review_count": 41,
+      "product_url": "https://www.vatanbilgisayar.com/lenovo-ideapad-gaming-3-mock-9"
     },
     {
       "source_site": "Vatan Bilgisayar",
-      "product_name": "Lenovo LOQ 15IRH8 i5-12450H 16GB 512GB RTX4050",
-      "price_raw": "37.299,00 TL",
-      "rating": 4.6,
-      "review_count": 77,
-      "product_url": "https://www.vatanbilgisayar.com/lenovo-loq-15-2002"
+      "product_name": "MSI Katana 15 B13VGK Intel Core i7-13620H 16GB 1TB RTX4070 15.6",
+      "price_raw": "62.999,00 TL",
+      "rating": 4.8,
+      "review_count": 53,
+      "product_url": "https://www.vatanbilgisayar.com/msi-katana-15-rtx4070-mock-10"
     },
     {
-      "source_site": "Teknosa",
-      "product_name": "ASUS TUF Gaming F15 i7-12700H 16GB 512GB RTX4060",
-      "price_raw": "49.999,00 TL",
-      "rating": 4.6,
-      "review_count": 88,
-      "product_url": "https://www.teknosa.com/asus-tuf-f15-rtx4060-3001"
-    },
-    {
-      "source_site": "Teknosa",
-      "product_name": "HP Victus 16-r0000nt i7-13700HX 16GB 512GB RTX4060",
-      "price_raw": "54.499,00 TL",
-      "rating": 4.1,
-      "review_count": 19,
-      "product_url": "https://www.teknosa.com/hp-victus-16-3002"
-    },
-    {
-      "source_site": "Teknosa",
-      "product_name": "Acer Nitro 5 AN515-58 i5-12500H 16GB 512GB RTX3050",
-      "price_raw": "35.999,00 TL",
+      "source_site": "Vatan Bilgisayar",
+      "product_name": "Acer Nitro V 15 ANV15-51 Intel Core i5-13420H 16GB 512GB RTX4050",
+      "price_raw": "34.299,00 TL",
       "rating": null,
-      "review_count": 12,
-      "product_url": "https://www.teknosa.com/acer-nitro-5-3003"
+      "review_count": null,
+      "product_url": "https://www.vatanbilgisayar.com/acer-nitro-v-15-rtx4050-mock-11"
     },
     {
-      "source_site": "Teknosa",
-      "product_name": "Casper Excalibur G770 i7-12700H 32GB 1TB RTX4060",
-      "price_raw": "51.999,00 TL",
-      "rating": 3.9,
-      "review_count": 7,
-      "product_url": "https://www.teknosa.com/casper-excalibur-g770-3004"
+      "source_site": "Vatan Bilgisayar",
+      "product_name": "Dell Gaming G15 5530 Intel Core i7-13650HX 16GB 1TB RTX4060 15.6",
+      "price_raw": "49.499,00 TL",
+      "rating": 4.7,
+      "review_count": 76,
+      "product_url": "https://www.vatanbilgisayar.com/dell-gaming-g15-5530-mock-12"
     },
     {
-      "source_site": "Teknosa",
-      "product_name": "Gigabyte G5 KF i5-12500H 16GB 512GB RTX4060",
-      "price_raw": "Fiyat sorunuz",
-      "rating": 4.0,
-      "review_count": 3,
-      "product_url": "https://www.teknosa.com/gigabyte-g5-3005"
+      "source_site": "Hepsiburada",
+      "product_name": "ASUS TUF Gaming A15 FA507NV Ryzen 7 7735HS 16GB 512GB RTX4060 15.6 FHD 144Hz",
+      "price_raw": "43.999,00 TL",
+      "rating": 4.8,
+      "review_count": 214,
+      "product_url": "https://www.hepsiburada.com/asus-tuf-gaming-a15-rtx4060-mock-1"
     }
   ]
 }

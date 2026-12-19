@@ -33,9 +33,11 @@ copy .env.example .env     # içine OPENAI_API_KEY yazın (cp .env.example .env)
 
 python main.py                                   # CANLI: ürün adını sorar, 3 siteyi tarar
 python main.py --query "Gaming Laptop"
-python main.py --use-mock --query "Gaming Laptop"   # B planı: scraping yok, mock veri
-python main.py --use-mock --no-ai                   # B planı: OpenAI da yok (yerel yedek analiz, raporda açıkça etiketli)
-pytest -q tests                                  # birim testleri
+python main.py --query "Gaming Laptop" --use-mock   # B planı: scraping yok, mock veri
+python main.py --query "Gaming Laptop" --use-mock --offline-demo   # B planı: OpenAI da yok (yerel yedek analiz, raporda açıkça etiketli)
+python main.py --query "Gaming Laptop" --no-pdf     # PDF üretimini atla
+python main.py --query "Gaming Laptop" --headless   # tarayıcı penceresiz (demo için önerilmez)
+pytest -q tests                                  # 12 birim/entegrasyon testi (internet gerekmez)
 ```
 Çıktılar: `output/comparison_report.html` ve `.pdf` (PDF, kurulu Chrome/Edge ile üretilir), `screenshots/`.
 
@@ -43,3 +45,4 @@ pytest -q tests                                  # birim testleri
 * Site seçicileri (`scrapers/site*_scraper.py`, `SELECTORS`) ve `price-sites.properties` canlı sitelerle **sizin makinenizde doğrulanmalıdır**; siteler HTML'ini sık değiştirir. Seçici tutmazsa genel (fiyat regex'li) ayrıştırıcı devreye girer.
 * `data/mock_products.json` yalnızca geliştirme/yedek içindir (15 kayıt: 1 mükerrer, 1 bozuk fiyat, 3 eksik puan).
 * `.env` Git'e eklenmez (`.gitignore`).
+* OpenAI anahtarı yoksa / API hata verirse `main.py` çökmez; raporda **"Offline Deterministic Preview"** olarak açıkça etiketlenen yedek analize geçer. Teslim edilecek rapor mutlaka gerçek anahtarla üretilmelidir.

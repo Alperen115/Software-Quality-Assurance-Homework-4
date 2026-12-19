@@ -1,148 +1,866 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="UTF-8"><title>Ürün Karşılaştırma Raporu — Gaming Laptop</title>
-<style>
- body{font-family:'Segoe UI',Arial,sans-serif;margin:0;color:#1d2733;background:#f4f6f9}
- .wrap{max-width:1100px;margin:0 auto;padding:28px}
- header{background:#1f3a5f;color:#fff;padding:26px 28px;border-radius:12px}
- header h1{margin:0 0 6px;font-size:26px}
- section{background:#fff;border-radius:12px;padding:22px 26px;margin-top:22px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
- h2{margin-top:0;color:#1f3a5f;border-bottom:2px solid #e3e8ef;padding-bottom:8px;font-size:19px}
- table{border-collapse:collapse;width:100%;font-size:13px}
- th{background:#1f3a5f;color:#fff;text-align:left;padding:8px}
- td{border-bottom:1px solid #e3e8ef;padding:7px 8px;vertical-align:top}
- .cards{display:flex;gap:14px;flex-wrap:wrap}
- .card{flex:1;min-width:200px;background:#f4f6f9;border-radius:10px;padding:14px}
- .card b{display:block;font-size:20px;color:#1f3a5f}
- .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;color:#fff;margin-left:4px}
- .b-cheap{background:#2e7d32}.b-top{background:#f57c00}
- .na{color:#888;font-style:italic}
- .src{font-size:12px;color:#666}.warn{background:#fff4e5;border-left:4px solid #f57c00;padding:8px 12px;margin:10px 0;font-size:13px}
- .rec{border:1px solid #e3e8ef;border-radius:10px;padding:12px 14px;margin-bottom:10px}
- a{color:#1565c0;word-break:break-all}
- @media print{body{background:#fff}section{box-shadow:none}.rec,.card,tr{break-inside:avoid}}
-</style></head><body><div class="wrap">
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Product Comparison Report — Gaming Laptop</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 13mm 12mm 15mm 12mm;
+      @bottom-left {
+        content: "SENG 311 Homework 4 — Automated Product Comparison System";
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748B;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " / " counter(pages);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #334155;
+      }
+    }
 
-<header><h1>Ürün Karşılaştırma Raporu</h1>
-<div>Otomatik üretildi: 19.12.2026 16:32 · Yapay zekâ kaynağı: YEREL YEDEK ANALİZ (ChatGPT kullanılamadı: OPENAI_API_KEY tanımlı değil)</div></header>
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
 
-<section><h2>1. Arama Kelimesi</h2>
- <p><b>Aranan ürün / kategori:</b> “Gaming Laptop”</p>
- <p><b>Veri toplama zamanı:</b> 2026-12-18T14:30:00+03:00</p>
- <p><b>Taranan siteler (3):</b>
-    N11, Vatan Bilgisayar, Teknosa</p>
- <p><b>Toplam ürün:</b> 15 ham kayıt → 13 temiz ürün
-    (1 mükerrer, 1 geçersiz fiyatlı kayıt çıkarıldı)</p></section>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.48;
+      color: #1E293B;
+      background: #F1F5F9;
+    }
 
-<section><h2>2. Toplanan Ürün Bilgileri</h2>
- <div class="cards">
-  <div class="card">N11<b>5 ürün</b></div><div class="card">Vatan Bilgisayar<b>4 ürün</b></div><div class="card">Teknosa<b>4 ürün</b></div>
-  <div class="card">En düşük fiyat<b>33.299,00 TL</b></div>
-  <div class="card">Ortalama fiyat<b>42.699,07 TL</b></div>
-  <div class="card">Medyan fiyat<b>42.999,00 TL</b></div>
-  <div class="card">En yüksek fiyat<b>54.499,00 TL</b></div>
- </div>
- <p>Eksik veri: <b>3</b> üründe puan, <b>2</b> üründe yorum sayısı bulunamadı.
- Eksik puanlar 0 sayılmamış, ortalamalara dahil edilmemiştir.</p>
- <p class="src">Selenium ekran görüntüleri: screenshots/n11_results.png, screenshots/vatan_results.png, screenshots/teknosa_results.png</p></section>
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .report-container { box-shadow: none !important; max-width: 100% !important; padding: 0 !important; }
+    }
 
-<section><h2>3. Ürün Karşılaştırma Tablosu</h2>
-<table><tr><th>#</th><th>Site</th><th>Ürün</th><th>Fiyat</th><th>Puan</th><th>Yorum</th><th>URL</th></tr>
-<tr>
- <td>1</td><td>N11</td>
- <td>HP Victus 15-fa1013nt i5-12450H 16GB 512GB RTX3050<span class="badge b-cheap">En Ucuz</span></td>
- <td>33.299,00 TL</td>
- <td>4.4</td>
- <td>61</td>
- <td><a href="https://www.n11.com/urun/hp-victus-15-1005">bağlantı</a></td></tr><tr>
- <td>2</td><td>N11</td>
- <td>MSI Thin GF63 i5-12450H 16GB 512GB RTX4050</td>
- <td>34.999,90 TL</td>
- <td><span class="na">Değerlendirme Yok</span></td>
- <td><span class="na">Belirtilmemiş</span></td>
- <td><a href="https://www.n11.com/urun/msi-thin-gf63-1003">bağlantı</a></td></tr><tr>
- <td>3</td><td>Teknosa</td>
- <td>Acer Nitro 5 AN515-58 i5-12500H 16GB 512GB RTX3050</td>
- <td>35.999,00 TL</td>
- <td><span class="na">Değerlendirme Yok</span></td>
- <td>12</td>
- <td><a href="https://www.teknosa.com/acer-nitro-5-3003">bağlantı</a></td></tr><tr>
- <td>4</td><td>N11</td>
- <td>Lenovo LOQ 15IRH8 i5-12450H 16GB 512GB RTX4050</td>
- <td>36.499,00 TL</td>
- <td>4.5</td>
- <td>92</td>
- <td><a href="https://www.n11.com/urun/lenovo-loq-15-rtx4050-1002">bağlantı</a></td></tr><tr>
- <td>5</td><td>Vatan Bilgisayar</td>
- <td>Lenovo LOQ 15IRH8 i5-12450H 16GB 512GB RTX4050</td>
- <td>37.299,00 TL</td>
- <td>4.6</td>
- <td>77</td>
- <td><a href="https://www.vatanbilgisayar.com/lenovo-loq-15-2002">bağlantı</a></td></tr><tr>
- <td>6</td><td>Vatan Bilgisayar</td>
- <td>Acer Nitro V15 i5-13420H 16GB 512GB RTX4050</td>
- <td>38.999,00 TL</td>
- <td>4.3</td>
- <td>54</td>
- <td><a href="https://www.vatanbilgisayar.com/acer-nitro-v15-2004">bağlantı</a></td></tr><tr>
- <td>7</td><td>N11</td>
- <td>ASUS TUF Gaming F15 i5-12500H 16GB 512GB RTX4050</td>
- <td>42.999,00 TL</td>
- <td>4.7</td>
- <td>148</td>
- <td><a href="https://www.n11.com/urun/asus-tuf-f15-rtx4050-1001">bağlantı</a></td></tr><tr>
- <td>8</td><td>Vatan Bilgisayar</td>
- <td>ASUS TUF Gaming A15 Ryzen 7 7735HS 16GB 512GB RTX4060<span class="badge b-top">En Yüksek Puanlı</span></td>
- <td>44.999,00 TL</td>
- <td>4.8</td>
- <td>203</td>
- <td><a href="https://www.vatanbilgisayar.com/asus-tuf-a15-rtx4060-2001">bağlantı</a></td></tr><tr>
- <td>9</td><td>Vatan Bilgisayar</td>
- <td>MSI Cyborg 15 A12VF i7-12650H 16GB 512GB RTX4060</td>
- <td>45.999,00 TL</td>
- <td><span class="na">Değerlendirme Yok</span></td>
- <td><span class="na">Belirtilmemiş</span></td>
- <td><a href="https://www.vatanbilgisayar.com/msi-cyborg-15-2003">bağlantı</a></td></tr><tr>
- <td>10</td><td>N11</td>
- <td>Monster Abra A5 V19.2 i7-12700H 16GB 1TB RTX4060</td>
- <td>47.499,00 TL</td>
- <td>4.2</td>
- <td>35</td>
- <td><a href="https://www.n11.com/urun/monster-abra-a5-1004">bağlantı</a></td></tr><tr>
- <td>11</td><td>Teknosa</td>
- <td>ASUS TUF Gaming F15 i7-12700H 16GB 512GB RTX4060</td>
- <td>49.999,00 TL</td>
- <td>4.6</td>
- <td>88</td>
- <td><a href="https://www.teknosa.com/asus-tuf-f15-rtx4060-3001">bağlantı</a></td></tr><tr>
- <td>12</td><td>Teknosa</td>
- <td>Casper Excalibur G770 i7-12700H 32GB 1TB RTX4060</td>
- <td>51.999,00 TL</td>
- <td>3.9</td>
- <td>7</td>
- <td><a href="https://www.teknosa.com/casper-excalibur-g770-3004">bağlantı</a></td></tr><tr>
- <td>13</td><td>Teknosa</td>
- <td>HP Victus 16-r0000nt i7-13700HX 16GB 512GB RTX4060</td>
- <td>54.499,00 TL</td>
- <td>4.1</td>
- <td>19</td>
- <td><a href="https://www.teknosa.com/hp-victus-16-3002">bağlantı</a></td></tr>
-</table></section>
+    .report-container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 26px 28px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    }
 
-<section><h2>4. Yapay Zekâ Önerileri</h2>
- <p class="src">Kaynak: YEREL YEDEK ANALİZ (ChatGPT kullanılamadı: OPENAI_API_KEY tanımlı değil)</p>
- 
- <h3>En ucuz ürün</h3>
- <p><b>HP Victus 15-fa1013nt i5-12450H 16GB 512GB RTX3050</b> — N11 — 33.299,00 TL<br>Listedeki en düşük fiyatlı üründür.</p>
- <h3>En yüksek puanlı ürün</h3>
- <p><b>ASUS TUF Gaming A15 Ryzen 7 7735HS 16GB 512GB RTX4060</b> — Vatan Bilgisayar — Puan: 4.8
-    (Yorum: 203)<br>Puan eşitliğinde yorum sayısı yüksek olan öne alınmıştır.</p>
- <h3>Fiyat ve müşteri puanı karşılaştırması</h3><p>13 ürün için fiyat aralığı 33.299,00 TL – 54.499,00 TL, ortalama 42.699,07 TL. Ortalama puan 4.41 (3 üründe puan yok, hesaba katılmadı).</p>
- <h3>Gerekçeli 3 ürün önerisi</h3>
- <div class="rec"><b>1. En İyi Fiyat/Performans</b><br>
-  HP Victus 15-fa1013nt i5-12450H 16GB 512GB RTX3050 — N11 — 33.299,00 TL<br><span>Puan / fiyat oranı en yüksek üründür.</span></div><div class="rec"><b>2. En Bütçe Dostu</b><br>
-  HP Victus 15-fa1013nt i5-12450H 16GB 512GB RTX3050 — N11 — 33.299,00 TL<br><span>En düşük fiyatlı seçenektir.</span></div><div class="rec"><b>3. En Yüksek Güven/Kalite</b><br>
-  ASUS TUF Gaming A15 Ryzen 7 7735HS 16GB 512GB RTX4060 — Vatan Bilgisayar — 44.999,00 TL<br><span>En yüksek puana sahiptir; eşitlikte yorum sayısı belirleyicidir.</span></div>
-</section>
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0F766E 100%);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 7.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 6px 0;
+      font-size: 19pt;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 8.5pt;
+      color: #DBEAFE;
+    }
+    .hero-meta strong { color: #FFFFFF; }
 
-<section><h2>5. Genel Sonuç</h2><p>Bütçe öncelikliyse HP Victus 15-fa1013nt i5-12450H 16GB 512GB RTX3050 (N11), kalite/güven öncelikliyse ASUS TUF Gaming A15 Ryzen 7 7735HS 16GB 512GB RTX4060 (Vatan Bilgisayar) tercih edilebilir.</p></section>
-</div></body></html>
+    h2.sec-title {
+      font-size: 12.2pt;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 18px 0 9px 0;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #1E3A8A;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 21px;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-size: 8.4pt;
+      font-weight: 800;
+    }
+
+    .keyword-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 12px 15px;
+      page-break-inside: avoid;
+    }
+    .keyword-value {
+      font-size: 14pt;
+      font-weight: 800;
+      color: #1E3A8A;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 10px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .kpi-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid #1E3A8A;
+      border-radius: 7px;
+      padding: 9px 11px;
+    }
+    .kpi-card.green { border-top-color: #059669; background: #F4FDF9; }
+    .kpi-card.amber { border-top-color: #D97706; background: #FFFBEB; }
+    .kpi-card.blue  { border-top-color: #2563EB; background: #F8FAFF; }
+    .kpi-num { font-size: 12.2pt; font-weight: 800; color: #0F172A; }
+    .kpi-label { font-size: 7.8pt; font-weight: 700; color: #475569; margin-top: 2px; }
+    .kpi-sub { font-size: 7.3pt; color: #64748B; margin-top: 2px; }
+
+    .audit-bar {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 8.3pt;
+      color: #334155;
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 8.2pt;
+    }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; break-inside: avoid; }
+    th {
+      background: #1E293B;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 6.5px 7px;
+      border: 1px solid #1E293B;
+      font-size: 8pt;
+      font-weight: 700;
+    }
+    td {
+      padding: 6px 7px;
+      border: 1px solid #CBD5E1;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    td.center, th.center { text-align: center; }
+
+    .badge {
+      display: inline-block;
+      padding: 1.5px 6.5px;
+      border-radius: 999px;
+      font-size: 7.1pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-cheapest { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+    .badge-rated    { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .badge-site     { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .badge-missing  { background: #FFF1F2; color: #9F1239; border: 1px solid #FECDD3; }
+    .badge-complete { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .badge-ai       { background: #EDE9FE; color: #5B21B6; border: 1px solid #C4B5FD; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin: 8px 0 11px 0;
+    }
+    .insight-card {
+      border-radius: 8px;
+      padding: 11px 13px;
+      border: 1px solid #CBD5E1;
+      page-break-inside: avoid;
+    }
+    .insight-card.cheapest {
+      background: #F3FDF8;
+      border-color: #6EE7B7;
+      border-left: 4px solid #059669;
+    }
+    .insight-card.highest {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      border-left: 4px solid #D97706;
+    }
+    .insight-title {
+      font-size: 8.4pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .insight-card.cheapest .insight-title { color: #065F46; }
+    .insight-card.highest .insight-title { color: #92400E; }
+    .insight-product {
+      font-size: 9.8pt;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+
+    .comparison-panel {
+      background: #F8FAFF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid #2563EB;
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin: 9px 0 12px 0;
+      page-break-inside: avoid;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 9px 0 12px 0;
+    }
+    .rec-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-top: 3.5px solid #2563EB;
+      border-radius: 8px;
+      padding: 10px 12px;
+      page-break-inside: avoid;
+    }
+    .rec-card.rank-1 { border-top-color: #1D4ED8; }
+    .rec-card.rank-2 { border-top-color: #059669; }
+    .rec-card.rank-3 { border-top-color: #7C3AED; }
+    .rec-rank {
+      font-size: 7.4pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #1E40AF;
+      margin-bottom: 4px;
+    }
+    .rec-card.rank-2 .rec-rank { color: #047857; }
+    .rec-card.rank-3 .rec-rank { color: #6D28D9; }
+    .rec-name {
+      font-size: 9pt;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .rec-meta {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .rec-reason {
+      font-size: 8.1pt;
+      color: #475569;
+      margin: 0;
+    }
+
+    .conclusion-box {
+      background: linear-gradient(135deg, #EFF6FF 0%, #ECFDF5 100%);
+      border: 1.5px solid #93C5FD;
+      border-radius: 9px;
+      padding: 13px 16px;
+      page-break-inside: avoid;
+    }
+    .conclusion-box p {
+      margin: 0;
+      font-size: 9.3pt;
+      color: #0F172A;
+    }
+
+    a { color: #1D4ED8; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .muted { color: #64748B; font-size: 8pt; }
+  </style>
+</head>
+<body>
+<div class="report-container">
+
+  <!-- HEADER -->
+  <header class="hero">
+    <span class="hero-kicker">SENG 311 • Automated Web-Based Product Comparison Report</span>
+    <h1>Intelligent E-Commerce Comparison &amp; Recommendation Report</h1>
+    <div class="hero-meta">
+      <span><strong>Generated At:</strong> 2026-12-19 21:40:08</span>
+      <span><strong>E-Commerce Sites:</strong> N11, Vatan Bilgisayar, Teknosa</span>
+      <span><strong>Products Analyzed:</strong> 15</span>
+      <span><strong>AI Engine:</strong> Offline Deterministic Preview (Set OPENAI_API_KEY in .env for Live ChatGPT)</span>
+    </div>
+  </header>
+
+  <!-- SECTION 1: USER'S ORIGINAL SEARCH KEYWORD -->
+  <h2 class="sec-title"><span class="sec-num">01</span> User's Original Search Keyword</h2>
+  <div class="keyword-box">
+    <div>
+      <div class="muted" style="text-transform:uppercase; font-weight:700;">Original Query Entered by User</div>
+      <div class="keyword-value">"Gaming Laptop"</div>
+    </div>
+    <div style="text-align:right;">
+      <span class="badge badge-ai">Offline Deterministic Preview (Set OPENAI_API_KEY in .env for Live ChatGPT)</span><br>
+      <span class="muted">Collected across 3 e-commerce platforms</span>
+    </div>
+  </div>
+
+  <!-- SECTION 2: COLLECTED PRODUCT INFORMATION -->
+  <h2 class="sec-title"><span class="sec-num">02</span> Collected Product Information &amp; Pandas Data Summary</h2>
+  <div class="kpi-grid">
+    <div class="kpi-card blue">
+      <div class="kpi-num">15 Products</div>
+      <div class="kpi-label">Cleaned Dataset Size</div>
+      <div class="kpi-sub">Raw: 15 | Deduplicated: 0</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-num">215,95 TL</div>
+      <div class="kpi-label">Cheapest Price</div>
+      <div class="kpi-sub">N11</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-num">71.290,19 TL</div>
+      <div class="kpi-label">Average Price</div>
+      <div class="kpi-sub">Median: 71.099,00 TL</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-num">159.999,00 TL</div>
+      <div class="kpi-label">Most Expensive Price</div>
+      <div class="kpi-sub">Mean Rating: 2.00 / 5.0</div>
+    </div>
+  </div>
+
+  <div class="audit-bar">
+    <strong>Pandas Missing-Value &amp; Quality Audit:</strong>
+    Invalid-price rows dropped: <strong>0</strong> &nbsp;|&nbsp;
+    Duplicate records removed: <strong>0</strong> &nbsp;|&nbsp;
+    Products missing rating (preserved as <code>NaN</code>): <strong>14</strong> &nbsp;|&nbsp;
+    Products missing review count (preserved as <code>pd.NA</code>): <strong>15</strong>.
+    <em>Missing values are never zero-filled so statistical averages and AI reasoning remain accurate.</em>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>E-Commerce Website</th>
+        <th class="center">Products Collected</th>
+        <th class="num">Lowest Price</th>
+        <th class="num">Average Price</th>
+        <th class="num">Highest Price</th>
+        <th class="center">Average Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><span class="badge badge-site">N11</span></td>
+        <td class="center"><strong>5</strong></td>
+        <td class="num">215,95 TL</td>
+        <td class="num">52.430,58 TL</td>
+        <td class="num">111.699,00 TL</td>
+        <td class="center">2.00 / 5.0</td>
+      </tr>
+      
+      <tr>
+        <td><span class="badge badge-site">Teknosa</span></td>
+        <td class="center"><strong>5</strong></td>
+        <td class="num">6.999,00 TL</td>
+        <td class="num">50.599,00 TL</td>
+        <td class="num">139.999,00 TL</td>
+        <td class="center">Not Available</td>
+      </tr>
+      
+      <tr>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td class="center"><strong>5</strong></td>
+        <td class="num">61.579,00 TL</td>
+        <td class="num">110.841,00 TL</td>
+        <td class="num">159.999,00 TL</td>
+        <td class="center">Not Available</td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  <!-- SECTION 3: PRODUCT COMPARISON TABLE -->
+  <h2 class="sec-title"><span class="sec-num">03</span> Product Comparison Table (Sorted by Price)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:4%;" class="center">#</th>
+        <th style="width:13%;">Website</th>
+        <th style="width:36%;">Product Name</th>
+        <th style="width:14%;" class="num">Price</th>
+        <th style="width:10%;" class="center">Rating</th>
+        <th style="width:9%;" class="center">Reviews</th>
+        <th style="width:8%;" class="center">Status</th>
+        <th style="width:6%;" class="center">Link</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="center">1</td>
+        <td><span class="badge badge-site">N11</span></td>
+        <td>
+          <strong>Gaming Laptop</strong>
+          
+            <br><span class="badge badge-cheapest">CHEAPEST</span>
+          
+          
+        </td>
+        <td class="num"><strong>215,95 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.n11.com/bilgisayar/aksesuar-ve-yedek-parca/laptop-sogutucu?q=Gaming+Laptop" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">2</td>
+        <td><span class="badge badge-site">N11</span></td>
+        <td>
+          <strong>Coolcold AL5048 Ayarlanabilir Vakumlu Gaming Laptop Soğutucu</strong>
+          
+          
+        </td>
+        <td class="num"><strong>239,95 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.n11.com/urun/coolcold-al5048-ayarlanabilir-vakumlu-gaming-laptop-sogutucu-1813305" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">3</td>
+        <td><span class="badge badge-site">Teknosa</span></td>
+        <td>
+          <strong>Philips DST8030/70 Buharlı Ütü</strong>
+          
+          
+        </td>
+        <td class="num"><strong>6.999,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.teknosa.com/philips-dst803070-buharli-utu-p-120170770?shopId=teknosa&gowitAdId=UFJPRFVDVHwwfDB8MHwwfE52THw0ZzF8MXwwfDB8NHxCaWd8fFdFQnw4LjAwfGQ1YzQ5YzFmLTY3NDktNGQ3NC1hMzFhLWU4NWMyMTkxYWZmOHxkNWM0OWMxZi02NzQ5LTRkNzQtYTMxYS1lODVjMjE5MWFmZjh8fDB8MjAyNi0xMi0xOVQxODozOTo1MFp8W118fHx8W12h853Lkly32A" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">4</td>
+        <td><span class="badge badge-site">Teknosa</span></td>
+        <td>
+          <strong>Acer Aspire Lite Al15-32 N4500 FHD UMA 4GB Ram 128 SSD 15.6'' W11H Notebook</strong>
+          
+          
+        </td>
+        <td class="num"><strong>17.999,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.teknosa.com/acer-aspire-lite-al15-32-n4500-fhd-uma-4gb-ram-128-ssd-156-w11h-notebook-p-100000063075?shopId=teknosa&gowitAdId=UFJPRFVDVHwwfDB8MHwwfE50MHw0ZHN8MXwwfDB8NHw2SG44RDh8fFdFQnwxMC4wMHxkNWM0OWMxZi02NzQ5LTRkNzQtYTMxYS1lODVjMjE5MWFmZjh8ZDVjNDljMWYtNjc0OS00ZDc0LWEzMWEtZTg1YzIxOTFhZmY4fHwwfDIwMjYtMTItMTlUMTg6Mzk6NTBafFtdfHx8fFtdUcPqv05IbDM" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">5</td>
+        <td><span class="badge badge-site">Teknosa</span></td>
+        <td>
+          <strong>Acer Aspire Lite AL16-54 C5120 16" FHD 16GB RAM 512GB SSD Windows 11 Notebook</strong>
+          
+          
+        </td>
+        <td class="num"><strong>41.999,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.teknosa.com/acer-aspire-lite-al16-54-c5120-16-fhd-16gb-ram-512gb-ssd-windows-11-notebook-p-100000065662?shopId=teknosa&gowitAdId=UFJPRFVDVHwwfDB8MHwwfE50MHw0ZHN8MXwwfDB8NHw3TTR6Wnh8fFdFQnwxMC4wMHxkNWM0OWMxZi02NzQ5LTRkNzQtYTMxYS1lODVjMjE5MWFmZjh8ZDVjNDljMWYtNjc0OS00ZDc0LWEzMWEtZTg1YzIxOTFhZmY4fHwwfDIwMjYtMTItMTlUMTg6Mzk6NTBafFtdfHx8fFtd6qJYbxRpHqY" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">6</td>
+        <td><span class="badge badge-site">Teknosa</span></td>
+        <td>
+          <strong>Acer Nitro Lite NL16-71G I5-13420H 8GB RAM  512GB SSD RTX3050 15.6'' 165HZ W11H Gaming Notebook</strong>
+          
+          
+        </td>
+        <td class="num"><strong>45.999,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.teknosa.com/acer-nitro-lite-nl16-71g-i5-13420h-8gb-ram-512gb-ssd-rtx3050-156-165hz-w11h-gaming-notebook-p-100000064261?shopId=teknosa&gowitAdId=UFJPRFVDVHwwfDB8MHwwfE50MHw0ZHN8MXwwfDB8NHw3Mm1LWEZ8fFdFQnwxMC4wMHxkNWM0OWMxZi02NzQ5LTRkNzQtYTMxYS1lODVjMjE5MWFmZjh8ZDVjNDljMWYtNjc0OS00ZDc0LWEzMWEtZTg1YzIxOTFhZmY4fHwwfDIwMjYtMTItMTlUMTg6Mzk6NTBafFtdfHx8fFtdYhxGKv2-M0k" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">7</td>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td>
+          <strong>Asus Tuf Gaming F16 2.Nesil Core 5 210H-RTX3050 6Gb-8Gb-512Gb-16inc-W11</strong>
+          
+          
+        </td>
+        <td class="num"><strong>61.579,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.vatanbilgisayar.com/asus-tuf-gaming-f16-2-nesil-core-5-210h-rtx3050-6gb-8gb-512gb-16inc-w11.html" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">8</td>
+        <td><span class="badge badge-site">N11</span></td>
+        <td>
+          <strong>Casper Excalibur Gaming G870 G870.1362-AF50X-C i7-13620H 12 GB 1 TB SSD RTX5050 15.6" Free Dos Dizüstü Bilgisayar</strong>
+          
+          
+        </td>
+        <td class="num"><strong>71.099,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.n11.com/urun/casper-excalibur-gaming-g870-g8701362-af50x-c-i7-13620h-12-gb-1-tb-ssd-rtx5050-156-free-dos-dizustu-bilgisayar-118843214" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">9</td>
+        <td><span class="badge badge-site">N11</span></td>
+        <td>
+          <strong>Casper Excalibur Gaming G870.1362-DF50X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6" Dos Dizüstü Bilgisayar</strong>
+          
+          
+            <span class="badge badge-rated">HIGHEST RATED</span>
+          
+        </td>
+        <td class="num"><strong>78.899,00 TL</strong></td>
+        <td class="center">2.0 / 5.0</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.n11.com/urun/casper-excalibur-gaming-g8701362-df50x-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5050-156-dos-dizustu-bilgisayar-92006552" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">10</td>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td>
+          <strong>Asus Tuf Gaming F16 14.Nesil Core i5 14450HX-RTX5050 8Gb-16Gb-512Gb-16inc-W11</strong>
+          
+          
+        </td>
+        <td class="num"><strong>97.219,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.vatanbilgisayar.com/asus-tuf-gaming-f16-14-nesil-core-i5-14450hx-rtx5050-8gb-16gb-512gb-16inc-w11.html" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">11</td>
+        <td><span class="badge badge-site">N11</span></td>
+        <td>
+          <strong>Casper Excalibur Gaming G915.1362-DF70X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5070 16" Free Dos Dizüstü Bilgisayar</strong>
+          
+          
+        </td>
+        <td class="num"><strong>111.699,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.n11.com/urun/casper-excalibur-gaming-g9151362-df70x-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5070-16-free-dos-dizustu-bilgisayar-96327997" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">12</td>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td>
+          <strong>Asus Tuf Gaming A16 2.Nesil Ryzen 7 260-RTX5060 8Gb-16Gb-512Gb-16inc-W11</strong>
+          
+          
+        </td>
+        <td class="num"><strong>117.409,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.vatanbilgisayar.com/asus-tuf-gaming-a16-2-nesil-ryzen-7-260-rtx5060-8gb-16gb-512gb-16inc-w11.html" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">13</td>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td>
+          <strong>Asus Tuf Gaming F16 14.Nesil Core i7 14650HX-RTX5060 8Gb-16Gb-512Gb-16inc-W11</strong>
+          
+          
+        </td>
+        <td class="num"><strong>117.999,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.vatanbilgisayar.com/asus-tuf-gaming-f16-14-nesil-core-i7-14650hx-rtx5060-8gb-16gb-512gb-16inc-w11.html" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">14</td>
+        <td><span class="badge badge-site">Teknosa</span></td>
+        <td>
+          <strong>Xiaomi 18 Pro Max 12GB/512GB Siyah Akıllı Telefon</strong>
+          
+          
+        </td>
+        <td class="num"><strong>139.999,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.teknosa.com/xiaomi-18-pro-max-12gb512gb-siyah-akilli-telefon-p-100000066640?shopId=teknosa&gowitAdId=UFJPRFVDVHwwfDB8MHwwfE9Nanw0ZUZ8MXwwfDB8NHw4WkJhVUZ8fFdFQnw3LjAwfGQ1YzQ5YzFmLTY3NDktNGQ3NC1hMzFhLWU4NWMyMTkxYWZmOHxkNWM0OWMxZi02NzQ5LTRkNzQtYTMxYS1lODVjMjE5MWFmZjh8fDB8MjAyNi0xMi0xOVQxODozOTo1MFp8W118fHx8W10PfoSm3ksiTA" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td class="center">15</td>
+        <td><span class="badge badge-site">Vatan Bilgisayar</span></td>
+        <td>
+          <strong>Asus Tuf Gaming A16 8.Nesil Ryzen 9 8940HX-RTX5070 8Gb-16Gb-1Tb-16inc-W11</strong>
+          
+          
+        </td>
+        <td class="num"><strong>159.999,00 TL</strong></td>
+        <td class="center">Not Available</td>
+        <td class="center">Not Available</td>
+        <td class="center">
+          
+            <span class="badge badge-missing">Missing: Rating, Reviews</span>
+          
+        </td>
+        <td class="center">
+          
+            <a href="https://www.vatanbilgisayar.com/asus-tuf-gaming-a16-8-nesil-ryzen-9-8940hx-rtx5070-8gb-16gb-1tb-16inc-w11-159276.html" target="_blank" rel="noopener">View</a>
+          
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  <!-- SECTION 4: AI-GENERATED RECOMMENDATIONS -->
+  <h2 class="sec-title"><span class="sec-num">04</span> AI-Generated Analysis &amp; Recommendations</h2>
+
+  <div class="two-col">
+    <div class="insight-card cheapest">
+      <div class="insight-title">1. Identification of the Cheapest Product</div>
+      <div class="insight-product">Gaming Laptop</div>
+      <div style="margin-bottom:6px;">
+        <span class="badge badge-site">N11</span>
+        <span class="badge badge-cheapest">215,95 TL</span>
+      </div>
+      <p style="margin:0; font-size:8.4pt; color:#334155;">Listed on N11 at 215,95 TL, this is the most affordable option among the 15 analyzed 'Gaming Laptop' products. It sits well below the dataset average of 71.290,19 TL (rating: Not Available, reviews: Not Available).</p>
+    </div>
+
+    <div class="insight-card highest">
+      <div class="insight-title">2. Identification of the Highest-Rated Product</div>
+      <div class="insight-product">Casper Excalibur Gaming G870.1362-DF50X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6" Dos Dizüstü Bilgisayar</div>
+      <div style="margin-bottom:6px;">
+        <span class="badge badge-site">N11</span>
+        <span class="badge badge-rated">Rating: 2.0 / 5.0</span>
+        <span class="muted">(Not Available reviews)</span>
+      </div>
+      <p style="margin:0; font-size:8.4pt; color:#334155;">Achieving 2.0 / 5.0 across Not Available customer reviews on N11, this product leads overall buyer satisfaction. Its price (78.899,00 TL) reflects its strong customer confidence.</p>
+    </div>
+  </div>
+
+  <div class="comparison-panel">
+    <div style="font-size:8.6pt; font-weight:800; color:#1E40AF; text-transform:uppercase; margin-bottom:4px;">
+      3. Comparison of Price and Customer Ratings
+    </div>
+    <p style="margin:0; font-size:8.7pt; color:#1E293B;">Across 3 e-commerce platforms and 15 valid listings for 'Gaming Laptop', prices span from 215,95 TL to 159.999,00 TL (average: 71.290,19 TL, median: 71.099,00 TL). Higher-priced models generally correlate with stronger ratings (mean rating excluding missing data: 2.00 / 5.0), while mid-range options deliver competitive satisfaction at significantly lower cost. Notably, 14 product(s) lacked customer ratings and were appropriately preserved as unavailable (NaN) rather than zero-imputed so averages remain unbiased.</p>
+  </div>
+
+  <div style="page-break-inside: avoid; break-inside: avoid;">
+    <div style="font-size:8.8pt; font-weight:800; color:#0F172A; margin:10px 0 4px 0; page-break-after: avoid; break-after: avoid;">
+      4. Three Recommended Products with Explanations
+    </div>
+    <div class="rec-grid">
+      
+      <div class="rec-card rank-1">
+        <div class="rec-rank">#1 • Best Overall Value (Price/Performance)</div>
+        <div class="rec-name">Casper Excalibur Gaming G870.1362-DF50X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6" Dos Dizüstü Bilgisayar</div>
+        <div class="rec-meta">N11 &nbsp;|&nbsp; 78.899,00 TL &nbsp;|&nbsp; ★ 2.0 / 5.0</div>
+        <p class="rec-reason">Delivers an optimal balance between competitive pricing (78.899,00 TL), high customer satisfaction (2.0 / 5.0), and verified review volume (Not Available reviews) on N11.</p>
+      </div>
+      
+      <div class="rec-card rank-2">
+        <div class="rec-rank">#2 • Best Budget Choice</div>
+        <div class="rec-name">Gaming Laptop</div>
+        <div class="rec-meta">N11 &nbsp;|&nbsp; 215,95 TL &nbsp;|&nbsp; ★ Not Available</div>
+        <p class="rec-reason">Ideal for cost-sensitive shoppers looking to stay far below the 71.290,19 TL market average while still choosing a listed product from N11.</p>
+      </div>
+      
+      <div class="rec-card rank-3">
+        <div class="rec-rank">#3 • Best Premium / Top-Rated Choice</div>
+        <div class="rec-name">Casper Excalibur Gaming G870.1362-DF50X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6" Dos Dizüstü Bilgisayar</div>
+        <div class="rec-meta">N11 &nbsp;|&nbsp; 78.899,00 TL &nbsp;|&nbsp; ★ 2.0 / 5.0</div>
+        <p class="rec-reason">Stands out with 2.0 / 5.0 customer rating and Not Available reviews on N11, making it the top pick when maximum reliability and customer satisfaction outweigh upfront price.</p>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- SECTION 5: FINAL CONCLUSION -->
+  <h2 class="sec-title"><span class="sec-num">05</span> Final Conclusion</h2>
+  <div class="conclusion-box">
+    <p>For most buyers searching for 'Gaming Laptop', Casper Excalibur Gaming G870.1362-DF50X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6" Dos Dizüstü Bilgisayar (78.899,00 TL on N11) offers the strongest overall price-to-rating balance. Budget-focused buyers can minimize spend with Gaming Laptop (215,95 TL), whereas quality-first buyers should select Casper Excalibur Gaming G870.1362-DF50X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6" Dos Dizüstü Bilgisayar (2.0 / 5.0).</p>
+  </div>
+
+</div>
+</body>
+</html>
