@@ -1,210 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SENG 311 Portal — Login</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0F766E 100%);
-      color: #0F172A;
-    }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: #FFFFFF;
-      border-radius: 14px;
-      padding: 32px 28px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      background: #EFF6FF;
-      color: #1D4ED8;
-      border: 1px solid #BFDBFE;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0 0 6px 0;
-      font-size: 22px;
-      font-weight: 800;
-      color: #0F172A;
-    }
-    .subtitle {
-      margin: 0 0 22px 0;
-      font-size: 13.5px;
-      color: #64748B;
-    }
-    .field {
-      margin-bottom: 16px;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-    input[type="text"],
-    input[type="password"] {
-      width: 100%;
-      padding: 11px 13px;
-      font-size: 14px;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 8px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    input:focus {
-      border-color: #2563EB;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-    button {
-      width: 100%;
-      padding: 12px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #FFFFFF;
-      background: #1D4ED8;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.15s;
-      margin-top: 4px;
-    }
-    button:hover {
-      background: #1E40AF;
-    }
-    #errorMsg {
-      display: none;
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #FFF1F2;
-      border: 1px solid #FECDD3;
-      color: #BE123C;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    #errorMsg.visible {
-      display: block;
-    }
-    .hint {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid #E2E8F0;
-      font-size: 12px;
-      color: #64748B;
-      line-height: 1.5;
-    }
-    .hint code {
-      background: #F1F5F9;
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: #0F172A;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>SQA Giriş</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;background:#eef2f7;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+  .card{background:#fff;padding:32px 36px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12);width:320px}
+  h1{font-size:22px;margin:0 0 18px;color:#1f3a5f}
+  label{display:block;font-size:13px;margin:12px 0 4px;color:#444}
+  input{width:100%;padding:9px;border:1px solid #bbb;border-radius:6px;box-sizing:border-box}
+  button{margin-top:18px;width:100%;padding:10px;background:#1f6feb;color:#fff;border:0;border-radius:6px;font-size:15px;cursor:pointer}
+  #errorMsg{color:#c62828;font-size:13px;margin-top:12px;min-height:18px}
+</style>
 </head>
 <body>
-  <main class="card" id="loginCard">
-    <span class="badge">SENG 311 • Software Quality Assurance</span>
-    <h1 id="pageHeading">Student Portal Login</h1>
-    <p class="subtitle">Sign in with your authorized credentials to continue.</p>
-
-    <form id="loginForm" novalidate>
-      <div class="field">
-        <label for="username">Username</label>
-        <input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="off">
-      </div>
-
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="off">
-      </div>
-
-      <button id="loginBtn" type="submit">Sign In</button>
-    </form>
-
-    <div id="errorMsg" role="alert" aria-live="assertive"></div>
-
-    <div class="hint">
-      <strong>Demo Accounts (Homework 4 Test Fixture):</strong><br>
-      Admin: <code>admin</code> / <code>Sqa2026!</code> &nbsp;|&nbsp;
-      Student: <code>student</code> / <code>Tedu2026!</code><br>
-      QA Tester: <code>qa_tester</code> / <code>TestNG@2026</code>
-    </div>
-  </main>
-
-  <script>
-    const VALID_USERS = {
-      admin:     { password: "Sqa2026!",    role: "Administrator", displayName: "Alperen Admin" },
-      student:   { password: "Tedu2026!",   role: "Student",       displayName: "Ahmet Student" },
-      qa_tester: { password: "TestNG@2026", role: "QA Engineer",   displayName: "SENG 311 QA Tester" }
-    };
-
-    const form = document.getElementById("loginForm");
-    const usernameInput = document.getElementById("username");
-    const passwordInput = document.getElementById("password");
-    const errorBox = document.getElementById("errorMsg");
-
-    function showError(message) {
-      errorBox.textContent = message;
-      errorBox.classList.add("visible");
-      errorBox.setAttribute("data-status", "error");
-    }
-
-    function clearError() {
-      errorBox.textContent = "";
-      errorBox.classList.remove("visible");
-      errorBox.removeAttribute("data-status");
-    }
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      clearError();
-
-      const username = usernameInput.value.trim();
-      const password = passwordInput.value;
-
-      if (!username && !password) {
-        showError("Username and password are required.");
-        return;
-      }
-      if (!username) {
-        showError("Username is required.");
-        return;
-      }
-      if (!password) {
-        showError("Password is required.");
-        return;
-      }
-
-      const record = VALID_USERS[username];
-      if (!record || record.password !== password) {
-        showError("Invalid username or password. Please try again.");
-        return;
-      }
-
-      sessionStorage.setItem("loggedInUser", username);
-      sessionStorage.setItem("loggedInRole", record.role);
-      sessionStorage.setItem("loggedInDisplayName", record.displayName);
-      sessionStorage.setItem("loginTime", new Date().toLocaleString());
-
+<div class="card">
+  <h1>Sisteme Giriş</h1>
+  <label for="username">Kullanıcı adı</label>
+  <input id="username" type="text" autocomplete="off">
+  <label for="password">Şifre</label>
+  <input id="password" type="password" autocomplete="off">
+  <button id="loginBtn" type="button">Giriş Yap</button>
+  <div id="errorMsg" role="alert"></div>
+</div>
+<script>
+  // Demo amaçlı sabit kimlikler (gerçek güvenlik değildir)
+  const USERS = { "admin": "Sqa2026!", "student": "Test123!" };
+  document.getElementById("loginBtn").addEventListener("click", function () {
+    const u = document.getElementById("username").value.trim();
+    const p = document.getElementById("password").value;
+    const err = document.getElementById("errorMsg");
+    err.textContent = "";
+    if (!u || !p) { err.textContent = "Kullanıcı adı ve şifre zorunludur."; return; }
+    if (USERS[u] !== undefined && USERS[u] === p) {
+      sessionStorage.setItem("user", u);
       window.location.href = "dashboard.html";
-    });
-  </script>
+    } else {
+      err.textContent = "Hatalı kullanıcı adı veya şifre.";
+    }
+  });
+</script>
 </body>
 </html>

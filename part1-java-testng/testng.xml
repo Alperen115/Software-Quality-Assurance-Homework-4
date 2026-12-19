@@ -1,48 +1,35 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="SENG311_HW4_Part1_MasterSuite" verbose="1">
+<suite name="SQA_HW4_Suite">
 
-    <!-- ================================================================ -->
-    <!-- Task 1.1 [Ahmet]: 3-Site Same Product Price Comparison           -->
-    <!-- Uncomment once com.sqa.task1.PriceCompareTest is merged!         -->
-    <!-- ================================================================ -->
-    <!--
-    <test name="Task1_3Site_PriceComparison">
-        <parameter name="browser" value="chrome"/>
-        <classes>
-            <class name="com.sqa.task1.PriceCompareTest"/>
-        </classes>
-    </test>
-    -->
+  <!-- Görev 1.1: 3 farklı site, aynı ürün, min/ort/max fiyat -->
+  <test name="Task1_PriceComparison">
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.sqa.task1.PriceParserTest"/>
+      <class name="com.sqa.task1.PriceCompareTest"/>
+    </classes>
+  </test>
 
-    <!-- ================================================================ -->
-    <!-- Task 1.2 [Alperen]: Static Login — Browser 1 (Google Chrome)     -->
-    <!-- ================================================================ -->
-    <test name="Task2_StaticLogin_Chrome">
-        <parameter name="browser" value="chrome"/>
-        <classes>
-            <class name="com.sqa.task2.LoginCrossBrowserTest"/>
-        </classes>
-    </test>
+  <!-- Görev 1.2: Tarayıcı 1 = Chrome -->
+  <test name="Task2_Login_Chrome">
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.sqa.task2.LoginCrossBrowserTest"/>
+    </classes>
+  </test>
 
-    <!-- ================================================================ -->
-    <!-- Task 1.2 [Alperen]: Static Login — Browser 2 (Microsoft Edge)    -->
-    <!-- ================================================================ -->
-    <test name="Task2_StaticLogin_Edge">
-        <parameter name="browser" value="edge"/>
-        <classes>
-            <class name="com.sqa.task2.LoginCrossBrowserTest"/>
-        </classes>
-    </test>
+  <!-- Görev 1.2: Tarayıcı 2 = Edge -->
+  <test name="Task2_Login_Edge">
+    <parameter name="browser" value="edge"/>
+    <classes>
+      <class name="com.sqa.task2.LoginCrossBrowserTest"/>
+    </classes>
+  </test>
 
-    <!-- ================================================================ -->
-    <!-- Task 1.3 [Alperen]: TestNG @Factory Dynamic Scenarios            -->
-    <!-- group-by-instances="true" runs each instance cleanly in order    -->
-    <!-- ================================================================ -->
-    <test name="Task3_Factory_DynamicScenarios" group-by-instances="true">
-        <classes>
-            <class name="com.sqa.task3.LoginScenarioFactory"/>
-        </classes>
-    </test>
-
+  <!-- Görev 1.3: @Factory -->
+  <test name="Task3_FactoryScenario">
+    <classes>
+      <class name="com.sqa.task3.LoginScenarioFactory"/>
+    </classes>
+  </test>
 </suite>

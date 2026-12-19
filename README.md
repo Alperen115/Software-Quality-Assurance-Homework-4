@@ -1,86 +1,45 @@
-# SENG 311 — Software Quality Assurance (Homework 4)
+# SENG 311 – 4. Ödev: Selenium WebDriver + TestNG + ChatGPT Ürün Karşılaştırma
 
-**Team Members (50/50 Split):**
-- **Alperen Yıldız** — Java TestNG Core (Tasks 1.2 & 1.3) + Python Data Processing, AI Analysis & Automated Reporting (Part 2 Req 4, 5, 6 + Optional PDF)
-- **Ahmet** — Java 3-Site Price Comparison (Task 1.1) + Python Web Search, Scraping & Automation Screenshots (Part 2 Req 1, 2, 3)
+Teslim: yalnızca **slaytlar + kaynak kod + otomatik üretilen rapor/ekran görüntüleri** (ayrı ödev raporu yoktur).
 
-**Due Date:** 21 December 2026
+## Kısa uygulama açıklaması
+| Bölüm | Teknoloji | İçerik |
+|---|---|---|
+| 1.1 | Java, Selenium 4, TestNG | 3 siteden aynı ürünün fiyatı → en ucuz / ortalama / en pahalı, `price_comparison_report.html` |
+| 1.2 | Java, TestNG (2 tarayıcı) | `login.html` + `dashboard.html`; 1 pozitif + 3 negatif senaryo, Chrome ve Edge |
+| 1.3 | TestNG `@Factory` | 4 dinamik `LoginDynamicTest` nesnesi |
+| 2 | Python, Selenium, BeautifulSoup+lxml, Pandas, OpenAI, Jinja2 | Girdi → 3+ sitede arama → ≥10 ürün → DataFrame → ChatGPT analizi → 5 bölümlü HTML (+PDF) rapor |
 
----
+Veri sözleşmesi: `part2-python-ai-comparator/data/raw_products.json` (5 alan: ad, fiyat, puan, yorum sayısı, URL).
 
-## Project Overview (Brief Explanation of the Implementation)
-
-This repository implements both parts of Homework 4 using a clean two-project monorepo:
-
-1. **`part1-java-testng/` (40 Points — Java, Selenium WebDriver 4, TestNG 7):**
-   - **Task 1.1 (`com.sqa.task1` — Ahmet):** Connects to 3 e-commerce websites via WebDriver, retrieves the price of the same product, and generates a comparison report (cheapest, average, most expensive) with screenshots.
-   - **Task 1.2 (`com.sqa.task2` + `static-login-app/` — Alperen):** Provides a 2-page static login interface (`login.html` & `dashboard.html`) and verifies positive & negative authentication scenarios using TestNG assertions across **two different browsers** (Google Chrome and Microsoft Edge) configured via `testng.xml`.
-   - **Task 1.3 (`com.sqa.task3` — Alperen):** Demonstrates TestNG's `@Factory` annotation by dynamically instantiating multiple independent test class objects with different browser/credential configurations and reporting execution results.
-
-2. **`part2-python-ai-comparator/` (60 Points — Python, Selenium, BeautifulSoup/lxml, Pandas, OpenAI API):**
-   - **Stage 1 (`scrapers/` — Ahmet):** Accepts user search input, searches at least 3 e-commerce sites with Selenium, parses ≥10 products (name, price, rating, review count, URL) via `BeautifulSoup(..., "lxml")`, captures automation screenshots, and writes `data/raw_products.json`.
-   - **Stage 2 (`analytics/` — Alperen):** Loads the JSON contract into a structured **Pandas DataFrame** with explicit missing-value handling (`NaN`), performs 4-part AI analysis via **OpenAI / ChatGPT API**, and generates an automated 5-section **HTML + PDF** comparison report in `output/`.
-
----
-
-## Repository Structure
-
-```text
-Software-Quality-Assurance-Homework-4/
-├── .gitignore
-├── README.md
-├── presentation/                         # Presentation slides (NO separate academic report)
-├── part1-java-testng/                    # Part 1: Java + Selenium + TestNG (40 pts)
-│   ├── pom.xml
-│   ├── testng.xml
-│   ├── static-login-app/
-│   │   ├── login.html
-│   │   └── dashboard.html
-│   ├── src/test/java/com/sqa/
-│   │   ├── base/BaseTest.java
-│   │   ├── task1/                        # [Ahmet] 3-Site Price Comparison
-│   │   ├── task2/LoginCrossBrowserTest.java
-│   │   └── task3/LoginScenarioFactory.java & LoginDynamicTest.java
-│   └── screenshots/
-└── part2-python-ai-comparator/           # Part 2: Python + Selenium + BS4 + Pandas + AI (60 pts)
-    ├── .env.example
-    ├── scrapers/                         # [Ahmet] User Input, 3-Site Selenium + BS4/lxml
-    ├── analytics/                        # [Alperen] Pandas, ChatGPT API, HTML/PDF Report
-    ├── data/
-    │   └── mock_products.json            # Shared JSON Data Contract
-    ├── screenshots/
-    └── output/
-```
-
----
-
-## Quick Start
-
-### Part 1 — Java + TestNG
+## Çalıştırma
+### Bölüm 1 (Java 17+, Maven, Chrome + Edge kurulu)
 ```bash
 cd part1-java-testng
-mvn clean test
+mvn clean test                                   # tüm suite (testng.xml), demo fiyat modu
+mvn test -Dprice.mode=live                       # 1.1'i gerçek sitelerle (önce src/test/resources/price-sites.properties doldurulmalı)
+mvn test -DsuiteFile=testng-chrome-only.xml      # Edge yoksa
+mvn test -Dheadless=true                         # pencere açmadan
 ```
-- **TestNG HTML Report:** `part1-java-testng/target/surefire-reports/emailable-report.html`
-- **Run only Alperen's tasks (1.2 + 1.3):**
-  ```bash
-  mvn test -DsuiteXmlFile=testng-alperen.xml
-  ```
+Rapor: `target/surefire-reports/emailable-report.html`, fiyat raporu: `target/price_comparison_report.html`, ekran görüntüleri: `screenshots/`.
+Sürücüler Selenium Manager ile otomatik yönetilir (internet gerekir).
 
-### Part 2 — Python + AI Comparator
+### Bölüm 2 (Python 3.10+)
 ```bash
 cd part2-python-ai-comparator
-python -m venv .venv
-.venv\Scripts\activate
+python -m venv .venv && .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env   # Add your OPENAI_API_KEY
-python main.py
+copy .env.example .env     # içine OPENAI_API_KEY yazın (cp .env.example .env)
+
+python main.py                                   # CANLI: ürün adını sorar, 3 siteyi tarar
+python main.py --query "Gaming Laptop"
+python main.py --use-mock --query "Gaming Laptop"   # B planı: scraping yok, mock veri
+python main.py --use-mock --no-ai                   # B planı: OpenAI da yok (yerel yedek analiz, raporda açıkça etiketli)
+pytest -q tests                                  # birim testleri
 ```
+Çıktılar: `output/comparison_report.html` ve `.pdf` (PDF, kurulu Chrome/Edge ile üretilir), `screenshots/`.
 
----
-
-## Git Workflow
-- `main`: Clean, verified integration branch.
-- `alperen`: Alperen's development branch (`static-login-app/`, `base/`, `task2/`, `task3/`, `analytics/`).
-- `ahmet`: Ahmet's development branch (`task1/`, `scrapers/`, `screenshots/`).
-- **Never commit `.env` or API keys.**
+## Önemli notlar
+* Site seçicileri (`scrapers/site*_scraper.py`, `SELECTORS`) ve `price-sites.properties` canlı sitelerle **sizin makinenizde doğrulanmalıdır**; siteler HTML'ini sık değiştirir. Seçici tutmazsa genel (fiyat regex'li) ayrıştırıcı devreye girer.
+* `data/mock_products.json` yalnızca geliştirme/yedek içindir (15 kayıt: 1 mükerrer, 1 bozuk fiyat, 3 eksik puan).
+* `.env` Git'e eklenmez (`.gitignore`).

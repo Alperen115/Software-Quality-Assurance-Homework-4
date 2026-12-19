@@ -1,0 +1,18 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Edge kurulu olmayan makinelerde hızlı kontrol için: mvn test -DsuiteFile=testng-chrome-only.xml -->
+<suite name="SQA_HW4_ChromeOnly">
+  <test name="Task1_PriceComparison">
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.sqa.task1.PriceParserTest"/>
+      <class name="com.sqa.task1.PriceCompareTest"/>
+    </classes>
+  </test>
+  <test name="Task2_Login_Chrome">
+    <parameter name="browser" value="chrome"/>
+    <classes><class name="com.sqa.task2.LoginCrossBrowserTest"/></classes>
+  </test>
+  <test name="Task3_FactoryScenario_ChromeOnly">
+    <classes><class name="com.sqa.task3.LoginScenarioFactory"/></classes>
+  </test>
+</suite>

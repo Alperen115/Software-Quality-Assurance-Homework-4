@@ -1,131 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SENG 311 Portal — Dashboard</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-      background: linear-gradient(135deg, #064E3B 0%, #0F766E 55%, #1E3A8A 100%);
-      color: #0F172A;
-    }
-    .panel {
-      width: 100%;
-      max-width: 520px;
-      background: #FFFFFF;
-      border-radius: 14px;
-      padding: 32px 30px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
-    }
-    .status-pill {
-      display: inline-block;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: #ECFDF5;
-      border: 1px solid #6EE7B7;
-      color: #065F46;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 8px 0;
-      font-size: 24px;
-      font-weight: 800;
-      color: #0F172A;
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 18px 0 22px 0;
-    }
-    .meta-card {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 9px;
-      padding: 12px 14px;
-    }
-    .meta-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #64748B;
-      font-weight: 700;
-    }
-    .meta-value {
-      margin-top: 4px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: #0F172A;
-    }
-    #logoutBtn {
-      padding: 11px 18px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #FFFFFF;
-      background: #DC2626;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    #logoutBtn:hover {
-      background: #B91C1C;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>SQA Panel</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;background:#eef2f7;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+  .card{background:#fff;padding:32px 36px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12);width:360px;text-align:center}
+  #welcomeMsg{color:#1f3a5f}
+  button{margin-top:18px;padding:10px 22px;background:#c62828;color:#fff;border:0;border-radius:6px;cursor:pointer}
+</style>
 </head>
 <body>
-  <main class="panel" id="dashboardPanel">
-    <span class="status-pill" id="authStatus">Authenticated Session Active</span>
-    <h1 id="welcomeMsg">Welcome!</h1>
-    <p style="margin:0; color:#475569; font-size:14px;">
-      You have successfully signed in to the SENG 311 Software Quality Assurance Demo Portal.
-    </p>
-
-    <div class="meta-grid">
-      <div class="meta-card">
-        <div class="meta-label">Username</div>
-        <div class="meta-value" id="activeUsername">-</div>
-      </div>
-      <div class="meta-card">
-        <div class="meta-label">Assigned Role</div>
-        <div class="meta-value" id="userRoleBadge">-</div>
-      </div>
-      <div class="meta-card" style="grid-column: span 2;">
-        <div class="meta-label">Session Timestamp</div>
-        <div class="meta-value" id="loginTimestamp">-</div>
-      </div>
-    </div>
-
-    <button id="logoutBtn" type="button">Log Out</button>
-  </main>
-
-  <script>
-    const user = sessionStorage.getItem("loggedInUser");
-    const role = sessionStorage.getItem("loggedInRole");
-    const displayName = sessionStorage.getItem("loggedInDisplayName");
-    const loginTime = sessionStorage.getItem("loginTime");
-
-    if (!user) {
-      window.location.href = "login.html";
-    } else {
-      document.getElementById("welcomeMsg").textContent = "Welcome, " + displayName + "!";
-      document.getElementById("activeUsername").textContent = user;
-      document.getElementById("userRoleBadge").textContent = role;
-      document.getElementById("loginTimestamp").textContent = loginTime || new Date().toLocaleString();
-    }
-
-    document.getElementById("logoutBtn").addEventListener("click", function () {
-      sessionStorage.clear();
-      window.location.href = "login.html";
-    });
-  </script>
+<div class="card">
+  <h1 id="welcomeMsg"></h1>
+  <p id="sessionInfo"></p>
+  <button id="logoutBtn" type="button">Çıkış</button>
+</div>
+<script>
+  const user = sessionStorage.getItem("user");
+  if (!user) { window.location.href = "login.html"; }
+  else {
+    document.getElementById("welcomeMsg").textContent = "Hoş geldiniz, " + user + "!";
+    document.getElementById("sessionInfo").textContent = "Oturum açık: " + user;
+  }
+  document.getElementById("logoutBtn").addEventListener("click", function () {
+    sessionStorage.removeItem("user");
+    window.location.href = "login.html";
+  });
+</script>
 </body>
 </html>

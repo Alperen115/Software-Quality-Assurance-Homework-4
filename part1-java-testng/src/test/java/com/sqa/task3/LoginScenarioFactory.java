@@ -3,64 +3,21 @@ package com.sqa.task3;
 import org.testng.annotations.Factory;
 
 /**
- * Homework 4 — Part 1, Task 1.3 (Alperen):
- * Demonstrates TestNG's @Factory annotation by dynamically creating 6 independent
- * {@link LoginDynamicTest} instances across Chrome & Edge covering both positive
- * (multi-role) and negative authentication scenarios.
+ * Görev 1.3 — TestNG @Factory.
+ * Çalışma zamanında 4 ayrı LoginDynamicTest nesnesi üretir (farklı roller / geçerli-geçersiz kimlikler).
+ *
+ * @Factory vs @DataProvider: DataProvider tek nesnede tek metodu farklı veriyle yineler;
+ * Factory ise her biri kendi durumuna ve yaşam döngüsüne sahip birden çok test nesnesi üretir.
  */
 public class LoginScenarioFactory {
 
     @Factory
-    public Object[] createLoginTestInstances() {
-        return new Object[]{
-                new LoginDynamicTest(
-                        "TC-F1_Admin_Positive_Chrome",
-                        "chrome",
-                        "admin",
-                        "Sqa2026!",
-                        true,
-                        "Administrator"
-                ),
-                new LoginDynamicTest(
-                        "TC-F2_Student_Positive_Edge",
-                        "edge",
-                        "student",
-                        "Tedu2026!",
-                        true,
-                        "Student"
-                ),
-                new LoginDynamicTest(
-                        "TC-F3_QATester_Positive_Chrome",
-                        "chrome",
-                        "qa_tester",
-                        "TestNG@2026",
-                        true,
-                        "QA Engineer"
-                ),
-                new LoginDynamicTest(
-                        "TC-F4_WrongPassword_Negative_Edge",
-                        "edge",
-                        "admin",
-                        "WrongPassword!",
-                        false,
-                        "Invalid username or password"
-                ),
-                new LoginDynamicTest(
-                        "TC-F5_UnknownUser_Negative_Chrome",
-                        "chrome",
-                        "ghost_account",
-                        "Sqa2026!",
-                        false,
-                        "Invalid username or password"
-                ),
-                new LoginDynamicTest(
-                        "TC-F6_EmptyFields_Negative_Edge",
-                        "edge",
-                        "",
-                        "",
-                        false,
-                        "Username and password are required"
-                )
+    public Object[] createInstances() {
+        return new Object[] {
+                new LoginDynamicTest("chrome", "admin",   "Sqa2026!", true),
+                new LoginDynamicTest("edge",   "student", "Test123!", true),
+                new LoginDynamicTest("chrome", "admin",   "WrongPwd", false),
+                new LoginDynamicTest("edge",   "",        "",         false)
         };
     }
 }

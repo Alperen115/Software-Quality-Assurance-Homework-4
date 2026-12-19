@@ -1,117 +1,77 @@
 package com.sqa.task3;
 
 import com.sqa.base.BaseTest;
+import com.sqa.base.DriverFactory;
+import com.sqa.base.ScreenshotUtil;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.ITest;
-import org.testng.Reporter;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-/**
- * Dynamically instantiated test class produced by {@link LoginScenarioFactory}.
- *
- * Each @Factory instance owns an independent browser session and runs a multi-step
- * lifecycle (@BeforeClass -> verifyLoginPageLoaded -> executeLoginScenario -> @AfterClass),
- * demonstrating why TestNG @Factory is used when distinct stateful test instances are needed.
- */
-public class LoginDynamicTest extends BaseTest implements ITest {
+import java.time.Duration;
 
-    private final String scenarioName;
+/**
+ * @Factory tarafından kurucu parametreleriyle üretilen bağımsız test nesnesi.
+ * Her nesnenin kendi @BeforeClass -> @Test -> @AfterClass yaşam döngüsü ve kendi tarayıcısı vardır.
+ */
+public class LoginDynamicTest implements ITest {
+
     private final String browser;
     private final String username;
     private final String password;
-    private final boolean expectedSuccess;
-    private final String expectedAssertionText;
+    private final boolean shouldSucceed;
 
     private WebDriver driver;
     private WebDriverWait wait;
 
-    public LoginDynamicTest(
-            String scenarioName,
-            String browser,
-            String username,
-            String password,
-            boolean expectedSuccess,
-            String expectedAssertionText) {
-        this.scenarioName = scenarioName;
+    public LoginDynamicTest(String browser, String username, String password, boolean shouldSucceed) {
         this.browser = browser;
         this.username = username;
         this.password = password;
-        this.expectedSuccess = expectedSuccess;
-        this.expectedAssertionText = expectedAssertionText;
+        this.shouldSucceed = shouldSucceed;
     }
 
+    /** Raporda her örneğin ayrı satır olarak görünmesi için. */
     @Override
     public String getTestName() {
-        return scenarioName;
+        String u = username.isEmpty() ? "<boş>" : username;
+        return "Login[" + browser + ", user=" + u + ", beklenen=" + (shouldSucceed ? "BAŞARILI" : "BAŞARISIZ") + "]";
     }
 
     @BeforeClass(alwaysRun = true)
-    public void setUpInstance() {
-        this.driver = createDriver(browser);
-        this.wait = createWait(driver);
-        driver.get(getStaticLoginUrl());
-        Reporter.log("[Factory Instance START] " + scenarioName, true);
+    public void open() {
+        driver = DriverFactory.create(browser);
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        driver.get(BaseTest.localPage("static-login-app/login.html"));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("loginBtn")));
     }
 
-    @Test(priority = 1, description = "Step 1: Verify login page elements are loaded for this factory instance")
-    public void verifyLoginPageLoaded() {
-        WebElement heading = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("pageHeading")));
-        WebElement submitBtn = driver.findElement(By.id("loginBtn"));
+    @Test
+    public void loginScenario() {
+        driver.findElement(By.id("username")).sendKeys(username);
+        driver.findElement(By.id("password")).sendKeys(password);
+        driver.findElement(By.id("loginBtn")).click();
 
-        Assert.assertEquals(driver.getTitle(), "SENG 311 Portal — Login");
-        Assert.assertTrue(heading.isDisplayed(), "Login page heading should be visible");
-        Assert.assertTrue(submitBtn.isEnabled(), "Sign In button should be enabled");
-    }
-
-    @Test(priority = 2, dependsOnMethods = "verifyLoginPageLoaded",
-            description = "Step 2: Execute credential validation and verify expected positive/negative outcome")
-    public void executeLoginScenario() {
-        WebElement userField = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("username")));
-        WebElement passField = driver.findElement(By.id("password"));
-        WebElement submitBtn = driver.findElement(By.id("loginBtn"));
-
-        userField.clear();
-        userField.sendKeys(username);
-        passField.clear();
-        passField.sendKeys(password);
-        submitBtn.click();
-
-        if (expectedSuccess) {
+        if (shouldSucceed) {
             wait.until(ExpectedConditions.urlContains("dashboard.html"));
-            WebElement welcomeMsg = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcomeMsg")));
-            WebElement roleBadge = driver.findElement(By.id("userRoleBadge"));
-
-            Assert.assertTrue(driver.getCurrentUrl().endsWith("dashboard.html"),
-                    scenarioName + " should reach dashboard.html");
-            Assert.assertTrue(welcomeMsg.isDisplayed(), "Welcome message should be visible");
-            Assert.assertEquals(roleBadge.getText(), expectedAssertionText,
-                    "Authenticated role mismatch for " + scenarioName);
-
-            captureScreenshot(driver, "task3_factory_" + username + "_" + browser);
-            Reporter.log("[Factory PASS - POSITIVE] " + scenarioName + " -> Role: " + roleBadge.getText(), true);
+            wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("welcomeMsg")));
+            Assert.assertEquals(driver.findElement(By.id("welcomeMsg")).getText(),
+                    "Hoş geldiniz, " + username + "!");
         } else {
-            WebElement errorMsg = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("errorMsg")));
-
-            Assert.assertTrue(driver.getCurrentUrl().endsWith("login.html"),
-                    scenarioName + " should stay on login.html");
-            Assert.assertTrue(errorMsg.isDisplayed(), "Error banner should be displayed");
-            Assert.assertTrue(errorMsg.getText().contains(expectedAssertionText),
-                    "Expected error containing '" + expectedAssertionText + "', got: '" + errorMsg.getText() + "'");
-
-            Reporter.log("[Factory PASS - NEGATIVE] " + scenarioName + " -> Error: " + errorMsg.getText(), true);
+            wait.until(ExpectedConditions.not(ExpectedConditions.textToBe(By.id("errorMsg"), "")));
+            Assert.assertFalse(driver.findElement(By.id("errorMsg")).getText().isEmpty(), "Hata mesajı beklenirdi");
+            Assert.assertTrue(driver.getCurrentUrl().contains("login.html"), "Yönlendirme olmamalı");
         }
+        ScreenshotUtil.saveStamped(driver, "factory_" + browser + "_" + (username.isEmpty() ? "empty" : username));
     }
 
     @AfterClass(alwaysRun = true)
-    public void tearDownInstance() {
-        quitDriver(driver);
-        Reporter.log("[Factory Instance END] " + scenarioName, true);
+    public void close() {
+        if (driver != null) { driver.quit(); }
     }
 }
