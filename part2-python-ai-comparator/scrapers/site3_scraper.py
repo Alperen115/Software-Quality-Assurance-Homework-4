@@ -2,18 +2,18 @@ from scrapers.base_scraper import BaseScraper
 
 
 class Site3Scraper(BaseScraper):
-    """Teknosa. ⚠ Seçiciler canlı siteyle doğrulanmalıdır."""
-    SITE_NAME = "Teknosa"
-    SHORT = "teknosa"
-    HOME_URL = "https://www.teknosa.com/"
-    SEARCH_URL = "https://www.teknosa.com/arama/?s={q}"
+    """Trendyol — güncel ürün kartı, fiyat, puan ve yorum sayısı seçicileri (canlı doğrulandı)."""
+    SITE_NAME = "Trendyol"
+    SHORT = "trendyol"
+    HOME_URL = "https://www.trendyol.com/"
+    SEARCH_URL = "https://www.trendyol.com/sr?q={q}"
     SELECTORS = {
-        "search_box": "input[name='s'], input[type='search'], #search-input",
+        "search_box": "[data-testid='suggestion'], input[placeholder*='ürün'], input[type='search']",
         "cookie": "#onetrust-accept-btn-handler, .cookie-accept",
-        "card": ".prd, .product-item",
-        "name": ".prd-title, .prd-name, h3",
-        "price": ".prd-prc2, .prd-prc1, .prc",
-        "rating": ".prd-rating, [class*='rating']",
-        "review": ".prd-comment, [class*='comment']",
-        "link": "a.prd-link, a[href]",
+        "card": "a.product-card, .p-card-wrppr",
+        "name": "h2.title, .brand-name-wrapper, .prdct-desc-cntnr",
+        "price": ".single-price, .discounted-price, .price-section, .prc-box-dscntd",
+        "rating": ".average-rating, .rating-score",
+        "review": ".total-count, .ratingCount",
+        "link": "a[href]",
     }

@@ -62,8 +62,10 @@ def test_incomplete_json_is_rejected(ds, tmp_path):
 
 def test_main_write_prompt_then_ai_json(monkeypatch, tmp_path, capsys, ds):
     (tmp_path / "data").mkdir()
+    local_mock = tmp_path / "data" / "mock_products.json"
+    local_mock.write_text(config.MOCK_JSON.read_text(encoding="utf-8"), encoding="utf-8")
     monkeypatch.setattr(app, "BASE_DIR", tmp_path)
-    base = ["main.py", "--query", "Gaming Laptop", "--input-json", str(config.MOCK_JSON), "--no-pdf"]
+    base = ["main.py", "--query", "Gaming Laptop", "--input-json", str(local_mock), "--no-pdf"]
     monkeypatch.setattr(sys, "argv", base + ["--write-prompt"])
     assert app.main() == 0
     assert (tmp_path / "data" / "ai_prompt.txt").exists()

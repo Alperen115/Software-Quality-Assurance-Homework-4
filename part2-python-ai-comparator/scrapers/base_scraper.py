@@ -61,6 +61,9 @@ def parse_results(page_source: str, base_url: str, site_name: str, selectors: di
     def add(card, name_el, price_txt, rating_txt, review_txt, link_el):
         if not (name_el_text := name_el) or not price_txt or not link_el or not link_el.get("href"):
             return
+        price_matches = PRICE_RE.findall(price_txt)
+        if price_matches:
+            price_txt = price_matches[-1].strip()
         url = urljoin(base_url, link_el["href"])
         if not url.startswith("http") or url in seen:
             return

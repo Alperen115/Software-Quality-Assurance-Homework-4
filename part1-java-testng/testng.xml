@@ -27,7 +27,7 @@
   </test>
 
   <!-- Görev 1.3: @Factory -->
-  <test name="Task3_FactoryScenario">
+  <test name="Task3_FactoryScenario" group-by-instances="true">
     <classes>
       <class name="com.sqa.task3.LoginScenarioFactory"/>
     </classes>

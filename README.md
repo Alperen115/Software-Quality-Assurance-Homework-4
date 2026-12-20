@@ -1,48 +1,68 @@
-# SENG 311 – 4. Ödev: Selenium WebDriver + TestNG + ChatGPT Ürün Karşılaştırma
+# SENG 311 — Yazılım Kalite Güvencesi (4. Ödev)
 
-Teslim: yalnızca **slaytlar + kaynak kod + otomatik üretilen rapor/ekran görüntüleri** (ayrı ödev raporu yoktur).
+**Grup Üyeleri (50/50 Görev Dağılımı):**
+- **Alperen Yıldız:** Java TestNG altyapısı, Görev 1.2 (Statik Login + Chrome/Edge), Görev 1.3 (`@Factory`), Python Veri İşleme (Pandas + `NaN` yönetimi), OpenAI/ChatGPT Analizi ve 5 Bölümlü Otomatik HTML/PDF Raporlama
+- **Ahmet:** Java Görev 1.1 (3 Site Aynı Ürün Fiyat Karşılaştırması), Python Web Otomasyonu (Kullanıcı Girdisi, 3+ E-Ticaret Sitesinde Selenium Arama, BeautifulSoup + lxml Ayrıştırma, Alaka Filtresi, Ekran Görüntüleri)
 
-## Kısa uygulama açıklaması
-| Bölüm | Teknoloji | İçerik |
+> **Teslimat Kuralı:** Ayrı bir akademik ödev raporu yoktur; yalnızca **kaynak kodlar, sunum slaytları, otomatik üretilen karşılaştırma raporları (HTML/PDF) ve Selenium ekran görüntüleri** sunulmaktadır.
+
+---
+
+## Kısa Uygulama Açıklaması (Brief Explanation of the Implementation)
+
+| Bölüm | Teknoloji | Uygulanan Kapsam |
 |---|---|---|
-| 1.1 | Java, Selenium 4, TestNG | 3 siteden aynı ürünün fiyatı → en ucuz / ortalama / en pahalı, `price_comparison_report.html` |
-| 1.2 | Java, TestNG (2 tarayıcı) | `login.html` + `dashboard.html`; 1 pozitif + 3 negatif senaryo, Chrome ve Edge |
-| 1.3 | TestNG `@Factory` | 4 dinamik `LoginDynamicTest` nesnesi |
-| 2 | Python, Selenium, BeautifulSoup+lxml, Pandas, OpenAI, Jinja2 | Girdi → 3+ sitede arama → ≥10 ürün → DataFrame → ChatGPT analizi → 5 bölümlü HTML (+PDF) rapor |
+| **1.1** | Java 17+, Selenium 4.55, TestNG 7.10 | 3 gerçek e-ticaret sitesinden (**N11, Trendyol, Vatan Bilgisayar**) aynı ürünün (`Apple iPhone 15 128 GB Siyah`) fiyatını çeker; en ucuz, ortalama ve en pahalı fiyatları hesaplayıp `target/price_comparison_report.html` ve ekran görüntüleri (`screenshots/task1_site1..3.png`) üretir. |
+| **1.2** | Java, Selenium 4.55, TestNG (2 Tarayıcı) | 2 sayfalı statik giriş arayüzü (`static-login-app/login.html` & `dashboard.html`); doğru ve yanlış/boş kimliklerle pozitif + negatif TestNG senaryolarını **Google Chrome** ve **Microsoft Edge** üzerinde doğrular. |
+| **1.3** | Java, TestNG `@Factory` | `LoginScenarioFactory` çalışma zamanında farklı tarayıcı/kimlik kombinasyonları için 4 bağımsız `LoginDynamicTest` nesnesi üretip çalıştırır ve `emailable-report.html`'de ayrı satırlarda raporlar. |
+| **2** | Python 3.12, Selenium, BeautifulSoup + lxml, Pandas, OpenAI/ChatGPT, Jinja2 | Kullanıcıdan ürün/kategori alır → **N11, Vatan Bilgisayar, Trendyol** (+ yedek **Pazarama**) sitelerinde otomatik arama yapar → ≥10 ürün (hedef 15) için ad, fiyat, puan, yorum sayısı ve URL çıkarır → Pandas DataFrame'de temizleyip eksik verileri `NaN`/`pd.NA` olarak yönetir → ChatGPT / OpenAI API ile 4 maddelik analiz + sonuç üretir → 5 bölümlü otomatik **HTML + PDF** rapor oluşturur. |
 
-Veri sözleşmesi: `part2-python-ai-comparator/data/raw_products.json` (5 alan: ad, fiyat, puan, yorum sayısı, URL).
+Ortak veri sözleşmesi: `part2-python-ai-comparator/data/raw_products.json`
 
-## Çalıştırma
-### Bölüm 1 (Java 17+, Maven, Chrome + Edge kurulu)
-```bash
+---
+
+## Çalıştırma Komutları
+
+### Bölüm 1 — Java + Selenium WebDriver + TestNG (40 Puan)
+```powershell
 cd part1-java-testng
-mvn clean test                                   # tüm suite (testng.xml), demo fiyat modu
-mvn test -Dprice.mode=live                       # 1.1'i gerçek sitelerle (önce src/test/resources/price-sites.properties doldurulmalı)
-mvn test -DsuiteFile=testng-chrome-only.xml      # Edge yoksa
-mvn test -Dheadless=true                         # pencere açmadan
-```
-Rapor: `target/surefire-reports/emailable-report.html`, fiyat raporu: `target/price_comparison_report.html`, ekran görüntüleri: `screenshots/`.
-Sürücüler Selenium Manager ile otomatik yönetilir (internet gerekir).
 
-### Bölüm 2 (Python 3.10+)
-```bash
+# Tüm suite'i CANLI 3 e-ticaret sitesi + Chrome & Edge + @Factory ile çalıştır:
+mvn clean test
+
+# İnternet yoksa B planı (yerel fixture fiyat sayfaları):
+mvn test -Dprice.mode=demo
+
+# Sadece Chrome ile çalıştırmak için:
+mvn test -DsuiteFile=testng-chrome-only.xml
+```
+- **TestNG Raporu:** `part1-java-testng/target/surefire-reports/emailable-report.html`
+- **Fiyat Karşılaştırma Raporu:** `part1-java-testng/target/price_comparison_report.html`
+- **Ekran Görüntüleri:** `part1-java-testng/screenshots/`
+
+### Bölüm 2 — Python + Selenium + BS4/lxml + Pandas + ChatGPT (60 Puan)
+```powershell
 cd part2-python-ai-comparator
-python -m venv .venv && .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env     # içine OPENAI_API_KEY yazın (cp .env.example .env)
+copy .env.example .env   # OpenAI API kullanacaksanız OPENAI_API_KEY girin
 
-python main.py                                   # CANLI: ürün adını sorar, 3 siteyi tarar
+# 1) CANLI uçtan uca çalıştırma (OpenAI API ile):
+python main.py
 python main.py --query "Gaming Laptop"
-python main.py --query "Gaming Laptop" --use-mock   # B planı: scraping yok, mock veri
-python main.py --query "Gaming Laptop" --use-mock --offline-demo   # B planı: OpenAI da yok (yerel yedek analiz, raporda açıkça etiketli)
-python main.py --query "Gaming Laptop" --no-pdf     # PDF üretimini atla
-python main.py --query "Gaming Laptop" --headless   # tarayıcı penceresiz (demo için önerilmez)
-pytest -q tests                                  # 12 birim/entegrasyon testi (internet gerekmez)
-```
-Çıktılar: `output/comparison_report.html` ve `.pdf` (PDF, kurulu Chrome/Edge ile üretilir), `screenshots/`.
 
-## Önemli notlar
-* Site seçicileri (`scrapers/site*_scraper.py`, `SELECTORS`) ve `price-sites.properties` canlı sitelerle **sizin makinenizde doğrulanmalıdır**; siteler HTML'ini sık değiştirir. Seçici tutmazsa genel (fiyat regex'li) ayrıştırıcı devreye girer.
-* `data/mock_products.json` yalnızca geliştirme/yedek içindir (15 kayıt: 1 mükerrer, 1 bozuk fiyat, 3 eksik puan).
-* `.env` Git'e eklenmez (`.gitignore`).
-* OpenAI anahtarı yoksa / API hata verirse `main.py` çökmez; raporda **"Offline Deterministic Preview"** olarak açıkça etiketlenen yedek analize geçer. Teslim edilecek rapor mutlaka gerçek anahtarla üretilmelidir.
+# 2) CANLI scraping + ChatGPT Web (chatgpt.com) modu (API anahtarı gerekmeden):
+python main.py --query "Gaming Laptop" --write-prompt
+# -> data/ai_prompt.txt içeriğini chatgpt.com'a yapıştırıp JSON yanıtı data/ai_response.json olarak kaydedin:
+python main.py --query "Gaming Laptop" --input-json data/raw_products.json --ai-json data/ai_response.json
+
+# 3) B planı (mock veri veya yerel önizleme):
+python main.py --query "Gaming Laptop" --use-mock --offline-demo
+
+# 4) Otomatik birim ve entegrasyon testleri (30 test, internet gerekmez):
+pytest -q tests
+```
+- **Otomatik Raporlar:** `part2-python-ai-comparator/output/comparison_report.html` ve `comparison_report.pdf`
+- **Temizlenmiş Veri Seti:** `part2-python-ai-comparator/data/processed_products.csv`
+- **Otomasyon Ekran Görüntüleri:** `part2-python-ai-comparator/screenshots/`

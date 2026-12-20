@@ -1,23 +1,23 @@
 {
   "search_keyword": "Gaming Laptop",
-  "collected_at": "2026-12-20T00:36:13+03:00",
+  "collected_at": "2026-12-20T20:07:29+03:00",
   "sites_searched": [
     "N11",
     "Vatan Bilgisayar",
-    "Teknosa"
+    "Trendyol"
   ],
   "screenshots": [
-    "screenshots/n11_20261220_003535.png",
-    "screenshots/vatan_20261220_003550.png",
-    "screenshots/teknosa_20261220_003610.png"
+    "screenshots/n11_20261220_200654.png",
+    "screenshots/vatan_20261220_200705.png",
+    "screenshots/trendyol_20261220_200726.png"
   ],
   "products": [
     {
       "source_site": "N11",
       "product_name": "Casper Excalibur Gaming G870.1362-DF50X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6\" Dos Dizüstü Bilgisayar",
       "price_raw": "78.899 TL",
-      "rating": 2.0,
-      "review_count": null,
+      "rating": null,
+      "review_count": 2,
       "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g8701362-df50x-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5050-156-dos-dizustu-bilgisayar-92006552"
     },
     {
@@ -25,7 +25,7 @@
       "product_name": "Casper Excalibur Gaming G870 G870.1362-AF50X-C i7-13620H 12 GB 1 TB SSD RTX5050 15.6\" Free Dos Dizüstü Bilgisayar",
       "price_raw": "71.099 TL",
       "rating": null,
-      "review_count": null,
+      "review_count": 0,
       "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g870-g8701362-af50x-c-i7-13620h-12-gb-1-tb-ssd-rtx5050-156-free-dos-dizustu-bilgisayar-118843214"
     },
     {
@@ -33,7 +33,7 @@
       "product_name": "Casper Excalibur Gaming G915.1362-DF70X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5070 16\" Free Dos Dizüstü Bilgisayar",
       "price_raw": "111.699 TL",
       "rating": null,
-      "review_count": null,
+      "review_count": 0,
       "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g9151362-df70x-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5070-16-free-dos-dizustu-bilgisayar-96327997"
     },
     {
@@ -41,45 +41,45 @@
       "product_name": "Casper Excalibur Gaming G870.1362-BVA0X-C i7-13620H 16 GB 500 GB NVMe SSD 6 GB RTX4050 15.6\" Dos Dizüstü Bilgisayar",
       "price_raw": "59.990 TL",
       "rating": null,
-      "review_count": null,
+      "review_count": 0,
       "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g8701362-bva0x-c-i7-13620h-16-gb-500-gb-nvme-ssd-6-gb-rtx4050-156-dos-dizustu-bilgisayar-75219770"
     },
     {
       "source_site": "N11",
-      "product_name": "Casper Excalibur Gaming G870.1362-DF50A-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6\" W11H Dizüstü Bilgisayar",
-      "price_raw": "96.099 TL",
+      "product_name": "Casper Excalibur Gaming G915.1362-BF60X-C i7-13620H 16 GB 1 TB SSD 8 GB RTX5060 16\" Free Dos Dizüstü Bilgisayar",
+      "price_raw": "78.374,05 TL",
       "rating": null,
-      "review_count": null,
-      "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g8701362-df50a-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5050-156-w11h-dizustu-bilgisayar-92006485"
+      "review_count": 0,
+      "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g9151362-bf60x-c-i7-13620h-16-gb-1-tb-ssd-8-gb-rtx5060-16-free-dos-dizustu-bilgisayar-96328032"
     },
     {
       "source_site": "Vatan Bilgisayar",
       "product_name": "Asus Tuf Gaming F16 14.Nesil Core i7 14650HX-RTX5060 8Gb-16Gb-512Gb-16inc-W11",
-      "price_raw": "117.999",
-      "rating": null,
+      "price_raw": "117.999 TL",
+      "rating": 4.8,
       "review_count": null,
       "product_url": "https://www.vatanbilgisayar.com/asus-tuf-gaming-f16-14-nesil-core-i7-14650hx-rtx5060-8gb-16gb-512gb-16inc-w11.html"
     },
     {
       "source_site": "Vatan Bilgisayar",
       "product_name": "Asus Tuf Gaming F16 2.Nesil Core 5 210H-RTX3050 6Gb-8Gb-512Gb-16inc-W11",
-      "price_raw": "61.579",
-      "rating": null,
+      "price_raw": "61.579 TL",
+      "rating": 4.8,
       "review_count": null,
       "product_url": "https://www.vatanbilgisayar.com/asus-tuf-gaming-f16-2-nesil-core-5-210h-rtx3050-6gb-8gb-512gb-16inc-w11.html"
     },
     {
       "source_site": "Vatan Bilgisayar",
       "product_name": "Asus Tuf Gaming F16 14.Nesil Core i5 14450HX-RTX5050 8Gb-16Gb-512Gb-16inc-W11",
-      "price_raw": "97.219",
-      "rating": null,
+      "price_raw": "97.219 TL",
+      "rating": 4.8,
       "review_count": null,
       "product_url": "https://www.vatanbilgisayar.com/asus-tuf-gaming-f16-14-nesil-core-i5-14450hx-rtx5050-8gb-16gb-512gb-16inc-w11.html"
     },
     {
       "source_site": "Vatan Bilgisayar",
       "product_name": "Asus Tuf Gaming A16 2.Nesil Ryzen 7 260-RTX5060 8Gb-16Gb-512Gb-16inc-W11",
-      "price_raw": "117.409",
+      "price_raw": "117.409 TL",
       "rating": null,
       "review_count": null,
       "product_url": "https://www.vatanbilgisayar.com/asus-tuf-gaming-a16-2-nesil-ryzen-7-260-rtx5060-8gb-16gb-512gb-16inc-w11.html"
@@ -87,18 +87,50 @@
     {
       "source_site": "Vatan Bilgisayar",
       "product_name": "Asus Tuf Gaming A16 8.Nesil Ryzen 9 8940HX-RTX5070 8Gb-16Gb-1Tb-16inc-W11",
-      "price_raw": "159.999",
-      "rating": null,
+      "price_raw": "159.999 TL",
+      "rating": 4.7,
       "review_count": null,
       "product_url": "https://www.vatanbilgisayar.com/asus-tuf-gaming-a16-8-nesil-ryzen-9-8940hx-rtx5070-8gb-16gb-1tb-16inc-w11-159276.html"
     },
     {
-      "source_site": "Teknosa",
-      "product_name": "Acer Nitro Lite NL16-71G I5-13420H 8GB RAM  512GB SSD RTX3050 15.6'' 165HZ W11H Gaming Notebook",
-      "price_raw": "45.999,00 TL",
-      "rating": null,
-      "review_count": null,
-      "product_url": "https://www.teknosa.com/acer-nitro-lite-nl16-71g-i5-13420h-8gb-ram-512gb-ssd-rtx3050-156-165hz-w11h-gaming-notebook-p-100000064261"
+      "source_site": "Trendyol",
+      "product_name": "CASPER Excalibur G870 i7-13620H 16GB 500 GB 6GB RTX4050 165Hz 15.6\" Freedos Gaming Laptop G870.1362-BVA0X-C",
+      "price_raw": "55.350 TL",
+      "rating": 4.3,
+      "review_count": 57,
+      "product_url": "https://www.trendyol.com/casper/excalibur-g870-i7-13620h-16gb-500-gb-6gb-rtx4050-165hz-15-6-freedos-gaming-laptop-g870-1362-bva0x-c-p-672161343?boutiqueId=61&merchantId=1179738"
+    },
+    {
+      "source_site": "Trendyol",
+      "product_name": "MONSTER Abra A5 V22.5.7 Intel Core 7 230H 8 GB RAM 500 GB SSD 4 GB RTX 3050 Windows 11 15,6\" FHD 144 Hz Oyun Bilgisayarı",
+      "price_raw": "45.700 TL",
+      "rating": 4.6,
+      "review_count": 23,
+      "product_url": "https://www.trendyol.com/monster/abra-a5-v22-5-7-intel-core-7-230h-8-gb-ram-500-gb-ssd-4-gb-rtx-3050-windows-11-15-6-fhd-144-hz-oyun-bilgisayari-p-1202644267?boutiqueId=61&merchantId=1095219"
+    },
+    {
+      "source_site": "Trendyol",
+      "product_name": "MONSTER Abra A5 V22.4.7 Intel Core 5 205H 8GB 500GB Rtx 3050 Windows 15,6\" 144 Hz Oyun Bilgisayarı",
+      "price_raw": "43.799 TL",
+      "rating": 4.6,
+      "review_count": 9,
+      "product_url": "https://www.trendyol.com/monster/abra-a5-v22-4-7-intel-core-5-205h-8gb-500gb-rtx-3050-windows-15-6-144-hz-oyun-bilgisayari-p-1190723511?boutiqueId=61&merchantId=1095219"
+    },
+    {
+      "source_site": "Trendyol",
+      "product_name": "MSI CYBORG I5-13420H 16GB DDR5 5200MHz 1TB NVMe SSD 6GB GDDR6 RTX4050 15.6\" FHD IPS 144Hz FREEDOS",
+      "price_raw": "59.939 TL",
+      "rating": 4.6,
+      "review_count": 197,
+      "product_url": "https://www.trendyol.com/msi/cyborg-i5-13420h-16gb-ddr5-5200mhz-1tb-nvme-ssd-6gb-gddr6-rtx4050-15-6-fhd-ips-144hz-freedos-p-857886335?boutiqueId=61&merchantId=1149735"
+    },
+    {
+      "source_site": "Trendyol",
+      "product_name": "MSI CYBORG 15 A13VE-2268XTRNN Intel Core i5 13420H 16GB 512GB SSD RTX4050 Freedos 15.6\" FHD",
+      "price_raw": "53.449 TL",
+      "rating": 4.5,
+      "review_count": 252,
+      "product_url": "https://www.trendyol.com/msi/cyborg-15-a13ve-2268xtrnn-intel-core-i5-13420h-16gb-512gb-ssd-rtx4050-freedos-15-6-fhd-p-1118608285?boutiqueId=61&merchantId=106934"
     }
   ]
 }

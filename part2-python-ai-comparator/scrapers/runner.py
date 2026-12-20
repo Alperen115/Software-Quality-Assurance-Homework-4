@@ -20,7 +20,7 @@ from scrapers.site4_backup_scraper import BackupScraper
 
 log = logging.getLogger("runner")
 
-CANDIDATE_FACTOR = 2   # filtre sonrası yeterli ürün kalsın diye site başına hedefin 2 katı aday çekilir
+CANDIDATE_FACTOR = 3   # filtre sonrası yeterli ürün kalsın diye site başına hedefin 3 katı aday çekilir
 
 
 def collect_products(keyword: str, output_json: str | Path | None = None, headless: bool = False) -> Path:

@@ -68,12 +68,16 @@ public class PriceCompareTest extends BaseTest {
             driver.get(url);
 
             if (!s.cookieSelector().isBlank()) {
-                try {   // çerez penceresi opsiyoneldir, yoksa devam et
-                    wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(s.cookieSelector()))).click();
+                try {   // çerez penceresi opsiyoneldir, yoksa kısa sürede devam et
+                    new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(4))
+                            .until(ExpectedConditions.elementToBeClickable(By.cssSelector(s.cookieSelector()))).click();
                 } catch (Exception ignored) { log("   (çerez penceresi bulunamadı, devam)"); }
             }
             WebElement priceEl = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(s.priceSelector())));
-            String rawText = priceEl.getText();
+            String rawText = priceEl.getText().trim();
+            if (rawText.isEmpty()) {
+                rawText = String.valueOf(priceEl.getAttribute("textContent")).trim();
+            }
             double price = PriceParser.parse(rawText);
             Path shot = ScreenshotUtil.save(driver, "task1_site" + idx + ".png");   // fiyat okunduğu an
             log("   fiyat metni='" + rawText + "' -> " + price + " | ekran görüntüsü: " + shot);

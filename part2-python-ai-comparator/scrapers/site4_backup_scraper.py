@@ -2,18 +2,18 @@ from scrapers.base_scraper import BaseScraper
 
 
 class BackupScraper(BaseScraper):
-    """YEDEK 4. site (İtopya): 3 siteden biri çökerse ≥10 ürün eşiğini korumak için kullanılır."""
-    SITE_NAME = "İtopya"
-    SHORT = "itopya"
-    HOME_URL = "https://www.itopya.com/"
-    SEARCH_URL = "https://www.itopya.com/HomeArama/?q={q}"
+    """YEDEK 4. site (Pazarama): 3 siteden biri hata verirse ≥10 ürün eşiğini korur (canlı doğrulandı)."""
+    SITE_NAME = "Pazarama"
+    SHORT = "pazarama"
+    HOME_URL = "https://www.pazarama.com/"
+    SEARCH_URL = "https://www.pazarama.com/arama?q={q}"
     SELECTORS = {
-        "search_box": "input[name='q'], input[type='search'], #search",
-        "cookie": ".cookie-accept, button[id*='accept']",
-        "card": ".product, .product-item",
-        "name": ".title, h3, h2",
-        "price": ".price, [class*='price']",
-        "rating": "[class*='rating']",
+        "search_box": "input[placeholder*='ara'], input[type='search'], input[name='q']",
+        "cookie": "#onetrust-accept-btn-handler, .cookie-accept, button[id*='accept']",
+        "card": ".product-card",
+        "name": "h2, .line-clamp-2",
+        "price": ".product-card__price div.font-semibold, .product-card__price p.font-semibold, .product-card__price",
+        "rating": "[class*='rating'], [class*='score']",
         "review": "[class*='comment'], [class*='review']",
         "link": "a[href]",
     }

@@ -27,7 +27,8 @@ public final class DriverFactory {
         switch (b) {
             case "edge": {
                 EdgeOptions o = new EdgeOptions();
-                o.addArguments("--window-size=1366,900");
+                o.addArguments("--window-size=1366,900", "--disable-notifications", "--lang=tr-TR",
+                        "--disable-blink-features=AutomationControlled");
                 if (headless) { o.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage"); }
                 return new EdgeDriver(o);
             }
@@ -40,7 +41,8 @@ public final class DriverFactory {
             case "chrome":
             default: {
                 ChromeOptions o = new ChromeOptions();
-                o.addArguments("--window-size=1366,900", "--disable-notifications");
+                o.addArguments("--window-size=1366,900", "--disable-notifications", "--lang=tr-TR",
+                        "--disable-blink-features=AutomationControlled");
                 if (headless) { o.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage"); }
                 return new ChromeDriver(o);
             }
