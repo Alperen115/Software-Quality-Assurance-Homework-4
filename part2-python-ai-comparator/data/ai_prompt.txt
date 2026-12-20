@@ -1,0 +1,236 @@
+Aşağıda bir TALİMAT ve ürün VERİSİ var. Talimata uy ve YALNIZCA geçerli bir JSON nesnesi döndür (markdown, kod bloğu işareti veya açıklama ekleme).
+
+=== TALİMAT ===
+You are an expert e-commerce product analyst and Software Quality Assurance assistant.
+Analyze ONLY the exact product dataset provided to you. Never invent products, prices, ratings, or review counts.
+If a product's rating or review count is "Not Available", explicitly acknowledge that it is unavailable rather than treating it as 0.
+
+Return ONLY valid JSON matching this exact schema (in clear, professional English):
+{
+  "cheapest_product": {
+    "name": "Exact product name from dataset",
+    "site": "Exact source_site from dataset",
+    "price": "Formatted price from dataset",
+    "explanation": "2-3 sentences explaining why this is the cheapest option and any trade-offs (rating/specs)."
+  },
+  "highest_rated_product": {
+    "name": "Exact product name from dataset",
+    "site": "Exact source_site from dataset",
+    "rating": "Rating display from dataset",
+    "review_count": "Review count display from dataset",
+    "explanation": "2-3 sentences explaining why this product leads in customer satisfaction and reliability."
+  },
+  "price_and_rating_comparison": "A thorough, well-structured paragraph (4-6 sentences) comparing price distribution across sites against customer ratings and review volumes, noting value-for-money patterns, outliers, and how unrated products affect confidence.",
+  "recommended_products": [
+    {
+      "rank": 1,
+      "category": "Best Overall Value (Price/Performance)",
+      "name": "Exact product name from dataset",
+      "site": "Exact source_site",
+      "price": "Formatted price",
+      "rating": "Rating display",
+      "explanation": "Detailed justification explaining why this is the #1 balanced recommendation."
+    },
+    {
+      "rank": 2,
+      "category": "Best Budget Choice",
+      "name": "Exact product name from dataset",
+      "site": "Exact source_site",
+      "price": "Formatted price",
+      "rating": "Rating display",
+      "explanation": "Detailed justification for budget-conscious buyers."
+    },
+    {
+      "rank": 3,
+      "category": "Best Premium / Top-Rated Choice",
+      "name": "Exact product name from dataset",
+      "site": "Exact source_site",
+      "price": "Formatted price",
+      "rating": "Rating display",
+      "explanation": "Detailed justification for buyers prioritizing top ratings and build quality."
+    }
+  ],
+  "final_conclusion": "A clear 3-4 sentence closing buying recommendation summarizing which option fits which buyer profile."
+}
+
+
+=== VERİ (JSON) ===
+{
+  "search_keyword": "Gaming Laptop",
+  "verified_pandas_summary": {
+    "valid_product_count": 11,
+    "min_price": "45.999,00 TL",
+    "average_price": "92.544,55 TL",
+    "median_price": "96.099,00 TL",
+    "max_price": "159.999,00 TL",
+    "average_rating_excluding_missing": "2.00 / 5.0",
+    "missing_rating_count": 10,
+    "cheapest_verified": {
+      "source_site": "Teknosa",
+      "product_name": "Acer Nitro Lite NL16-71G I5-13420H 8GB RAM  512GB SSD RTX3050 15.6'' 165HZ W11H Gaming Notebook",
+      "price_numeric": 45999.0,
+      "price_display": "45.999,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "product_url": "https://www.teknosa.com/acer-nitro-lite-nl16-71g-i5-13420h-8gb-ram-512gb-ssd-rtx3050-156-165hz-w11h-gaming-notebook-p-100000064261"
+    },
+    "highest_rated_verified": {
+      "source_site": "N11",
+      "product_name": "Casper Excalibur Gaming G870.1362-DF50X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6\" Dos Dizüstü Bilgisayar",
+      "price_numeric": 78899.0,
+      "price_display": "78.899,00 TL",
+      "rating": 2.0,
+      "rating_display": "2.0 / 5.0",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g8701362-df50x-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5050-156-dos-dizustu-bilgisayar-92006552"
+    }
+  },
+  "products": [
+    {
+      "id": 1,
+      "site": "Teknosa",
+      "name": "Acer Nitro Lite NL16-71G I5-13420H 8GB RAM  512GB SSD RTX3050 15.6'' 165HZ W11H Gaming Notebook",
+      "price_numeric": 45999.0,
+      "price_display": "45.999,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Rating, Reviews",
+      "product_url": "https://www.teknosa.com/acer-nitro-lite-nl16-71g-i5-13420h-8gb-ram-512gb-ssd-rtx3050-156-165hz-w11h-gaming-notebook-p-100000064261"
+    },
+    {
+      "id": 2,
+      "site": "N11",
+      "name": "Casper Excalibur Gaming G870.1362-BVA0X-C i7-13620H 16 GB 500 GB NVMe SSD 6 GB RTX4050 15.6\" Dos Dizüstü Bilgisayar",
+      "price_numeric": 59990.0,
+      "price_display": "59.990,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Rating, Reviews",
+      "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g8701362-bva0x-c-i7-13620h-16-gb-500-gb-nvme-ssd-6-gb-rtx4050-156-dos-dizustu-bilgisayar-75219770"
+    },
+    {
+      "id": 3,
+      "site": "Vatan Bilgisayar",
+      "name": "Asus Tuf Gaming F16 2.Nesil Core 5 210H-RTX3050 6Gb-8Gb-512Gb-16inc-W11",
+      "price_numeric": 61579.0,
+      "price_display": "61.579,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Rating, Reviews",
+      "product_url": "https://www.vatanbilgisayar.com/asus-tuf-gaming-f16-2-nesil-core-5-210h-rtx3050-6gb-8gb-512gb-16inc-w11.html"
+    },
+    {
+      "id": 4,
+      "site": "N11",
+      "name": "Casper Excalibur Gaming G870 G870.1362-AF50X-C i7-13620H 12 GB 1 TB SSD RTX5050 15.6\" Free Dos Dizüstü Bilgisayar",
+      "price_numeric": 71099.0,
+      "price_display": "71.099,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Rating, Reviews",
+      "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g870-g8701362-af50x-c-i7-13620h-12-gb-1-tb-ssd-rtx5050-156-free-dos-dizustu-bilgisayar-118843214"
+    },
+    {
+      "id": 5,
+      "site": "N11",
+      "name": "Casper Excalibur Gaming G870.1362-DF50X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6\" Dos Dizüstü Bilgisayar",
+      "price_numeric": 78899.0,
+      "price_display": "78.899,00 TL",
+      "rating": 2.0,
+      "rating_display": "2.0 / 5.0",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Reviews",
+      "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g8701362-df50x-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5050-156-dos-dizustu-bilgisayar-92006552"
+    },
+    {
+      "id": 6,
+      "site": "N11",
+      "name": "Casper Excalibur Gaming G870.1362-DF50A-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6\" W11H Dizüstü Bilgisayar",
+      "price_numeric": 96099.0,
+      "price_display": "96.099,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Rating, Reviews",
+      "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g8701362-df50a-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5050-156-w11h-dizustu-bilgisayar-92006485"
+    },
+    {
+      "id": 7,
+      "site": "Vatan Bilgisayar",
+      "name": "Asus Tuf Gaming F16 14.Nesil Core i5 14450HX-RTX5050 8Gb-16Gb-512Gb-16inc-W11",
+      "price_numeric": 97219.0,
+      "price_display": "97.219,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Rating, Reviews",
+      "product_url": "https://www.vatanbilgisayar.com/asus-tuf-gaming-f16-14-nesil-core-i5-14450hx-rtx5050-8gb-16gb-512gb-16inc-w11.html"
+    },
+    {
+      "id": 8,
+      "site": "N11",
+      "name": "Casper Excalibur Gaming G915.1362-DF70X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5070 16\" Free Dos Dizüstü Bilgisayar",
+      "price_numeric": 111699.0,
+      "price_display": "111.699,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Rating, Reviews",
+      "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g9151362-df70x-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5070-16-free-dos-dizustu-bilgisayar-96327997"
+    },
+    {
+      "id": 9,
+      "site": "Vatan Bilgisayar",
+      "name": "Asus Tuf Gaming A16 2.Nesil Ryzen 7 260-RTX5060 8Gb-16Gb-512Gb-16inc-W11",
+      "price_numeric": 117409.0,
+      "price_display": "117.409,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Rating, Reviews",
+      "product_url": "https://www.vatanbilgisayar.com/asus-tuf-gaming-a16-2-nesil-ryzen-7-260-rtx5060-8gb-16gb-512gb-16inc-w11.html"
+    },
+    {
+      "id": 10,
+      "site": "Vatan Bilgisayar",
+      "name": "Asus Tuf Gaming F16 14.Nesil Core i7 14650HX-RTX5060 8Gb-16Gb-512Gb-16inc-W11",
+      "price_numeric": 117999.0,
+      "price_display": "117.999,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Rating, Reviews",
+      "product_url": "https://www.vatanbilgisayar.com/asus-tuf-gaming-f16-14-nesil-core-i7-14650hx-rtx5060-8gb-16gb-512gb-16inc-w11.html"
+    },
+    {
+      "id": 11,
+      "site": "Vatan Bilgisayar",
+      "name": "Asus Tuf Gaming A16 8.Nesil Ryzen 9 8940HX-RTX5070 8Gb-16Gb-1Tb-16inc-W11",
+      "price_numeric": 159999.0,
+      "price_display": "159.999,00 TL",
+      "rating": null,
+      "rating_display": "Not Available",
+      "review_count": null,
+      "review_count_display": "Not Available",
+      "data_status": "Missing: Rating, Reviews",
+      "product_url": "https://www.vatanbilgisayar.com/asus-tuf-gaming-a16-8-nesil-ryzen-9-8940hx-rtx5070-8gb-16gb-1tb-16inc-w11-159276.html"
+    }
+  ]
+}

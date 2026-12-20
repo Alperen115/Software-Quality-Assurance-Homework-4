@@ -24,6 +24,8 @@ from pathlib import Path
 from analytics.ai_analyzer import (
     analyze_products_with_ai,
     build_deterministic_fallback_analysis,
+    build_manual_prompt,
+    load_manual_ai_analysis,
 )
 from analytics.data_processor import load_and_process_products
 from analytics.report_generator import generate_comparison_report
@@ -79,6 +81,17 @@ def parse_args() -> argparse.Namespace:
         help="Run Selenium browsers without a visible window (not recommended for the live demo).",
     )
     parser.add_argument(
+        "--write-prompt",
+        action="store_true",
+        help="API yoksa: ChatGPT'ye yapıştırılacak prompt'u data/ai_prompt.txt dosyasına yazar ve çıkar.",
+    )
+    parser.add_argument(
+        "--ai-json",
+        type=str,
+        default=None,
+        help="API yoksa: chatgpt.com'dan kopyalanan JSON yanıt dosyası (örn. data/ai_response.json).",
+    )
+    parser.add_argument(
         "--no-pdf",
         action="store_true",
         help="Skip optional PDF export and generate HTML report only.",
@@ -126,8 +139,22 @@ def main() -> int:
         f"(avg: {dataset.stats['avg_price_display']})"
     )
 
+    if args.write_prompt:
+        prompt_path = BASE_DIR / "data" / "ai_prompt.txt"
+        prompt_path.write_text(build_manual_prompt(effective_keyword, dataset.df, dataset.stats), encoding="utf-8")
+        print(f"\n[PROMPT HAZIR] {prompt_path}")
+        print("  1) Dosyanın TÜM içeriğini kopyalayıp chatgpt.com'da yeni bir sohbete yapıştırın.")
+        print("  2) ChatGPT'nin verdiği JSON yanıtı kopyalayıp data\\ai_response.json olarak kaydedin.")
+        print('  3) python main.py --query "' + effective_keyword + '" --input-json ' + str(json_path) + " --ai-json data\\ai_response.json")
+        return 0
+
     # Step 5: AI-Based Analysis (Requirement 5 — Alperen)
-    if args.offline_demo:
+    if args.ai_json:
+        print(f"[3/4] Loading ChatGPT analysis copied from chatgpt.com: {args.ai_json}")
+        ai_result = load_manual_ai_analysis(args.ai_json, dataset.df)
+        for w in ai_result.get("consistency_warnings", []):
+            print(f"[UYARI] Tutarlılık: {w}")
+    elif args.offline_demo:
         print("[3/4] Running offline deterministic preview analyzer (--offline-demo)...")
         ai_result = build_deterministic_fallback_analysis(effective_keyword, dataset.df, dataset.stats)
     else:

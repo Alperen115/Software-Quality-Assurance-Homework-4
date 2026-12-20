@@ -11,6 +11,8 @@ Sends structured Pandas product data to OpenAI ChatGPT API and retrieves:
 from __future__ import annotations
 
 import json
+import re
+from pathlib import Path
 import os
 import time
 from typing import Any, Dict, List, Optional
@@ -93,6 +95,86 @@ def _serialize_products_for_prompt(df: pd.DataFrame) -> List[Dict[str, Any]]:
     return records
 
 
+def _build_user_prompt(keyword: str, df: pd.DataFrame, stats: Dict[str, Any]) -> str:
+    """API ve elle (chatgpt.com) kullanım için ortak kullanıcı verisi (JSON metni)."""
+    products_payload = _serialize_products_for_prompt(df)
+    return json.dumps(
+        {
+            "search_keyword": keyword,
+            "verified_pandas_summary": {
+                "valid_product_count": stats["valid_product_count"],
+                "min_price": stats["min_price_display"],
+                "average_price": stats["avg_price_display"],
+                "median_price": stats["median_price_display"],
+                "max_price": stats["max_price_display"],
+                "average_rating_excluding_missing": stats["avg_rating_display"],
+                "missing_rating_count": stats["missing_rating_count"],
+                "cheapest_verified": stats["cheapest_product"],
+                "highest_rated_verified": stats["highest_rated_product"],
+            },
+            "products": products_payload,
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
+
+def build_manual_prompt(keyword: str, df: pd.DataFrame, stats: Dict[str, Any]) -> str:
+    """API kullanılamadığında: chatgpt.com'a yapıştırılacak tam metin (talimat + veri)."""
+    return (
+        "Aşağıda bir TALİMAT ve ürün VERİSİ var. Talimata uy ve YALNIZCA geçerli bir JSON nesnesi döndür "
+        "(markdown, kod bloğu işareti veya açıklama ekleme).\n\n=== TALİMAT ===\n"
+        + SYSTEM_PROMPT
+        + "\n\n=== VERİ (JSON) ===\n"
+        + _build_user_prompt(keyword, df, stats)
+        + "\n"
+    )
+
+
+def _extract_json_object(text: str) -> Dict[str, Any]:
+    t = text.strip().lstrip("\ufeff")
+    fence = re.search(r"```(?:json)?\s*(\{.*\})\s*```", t, flags=re.DOTALL | re.IGNORECASE)
+    if fence:
+        t = fence.group(1)
+    try:
+        return json.loads(t)
+    except json.JSONDecodeError:
+        i, j = t.find("{"), t.rfind("}")
+        if i < 0 or j <= i:
+            raise ValueError("Dosyada JSON nesnesi bulunamadı.")
+        return json.loads(t[i : j + 1])
+
+
+def _consistency_warnings(ai: Dict[str, Any], df: pd.DataFrame) -> List[str]:
+    """AI'nin bahsettiği ürünler gerçekten veri setinde var mı? (halüsinasyon kontrolü; yalnızca uyarır)"""
+    names = [str(n).lower() for n in df["product_name"]]
+
+    def known(n: Any) -> bool:
+        n = str(n or "").lower().strip()
+        key = n[:25]
+        return bool(key) and any(key in x or x[:25] in n for x in names)
+
+    warns: List[str] = []
+    for label, item in [("cheapest_product", ai.get("cheapest_product")),
+                        ("highest_rated_product", ai.get("highest_rated_product"))]:
+        if isinstance(item, dict) and item.get("name") and not known(item["name"]):
+            warns.append(f"{label}: '{item['name']}' veri setinde bulunamadı")
+    for r in ai.get("recommended_products", []):
+        if isinstance(r, dict) and r.get("name") and not known(r["name"]):
+            warns.append(f"recommended_products: '{r['name']}' veri setinde bulunamadı")
+    return warns
+
+
+def load_manual_ai_analysis(path: "str | Path", df: pd.DataFrame) -> Dict[str, Any]:
+    """chatgpt.com'dan kopyalanan JSON yanıtını okur, doğrular ve rapora uygun biçimde etiketler."""
+    raw = Path(path).read_text(encoding="utf-8")
+    data = _validate_ai_payload(_extract_json_object(raw))
+    data["analysis_engine"] = "ChatGPT (chatgpt.com web arayüzü — çıktı elle kopyalandı, API kullanılmadı)"
+    data["is_live_ai"] = True
+    data["consistency_warnings"] = _consistency_warnings(data, df)
+    return data
+
+
 def _validate_ai_payload(data: Dict[str, Any]) -> Dict[str, Any]:
     required_keys = [
         "cheapest_product",
@@ -141,25 +223,7 @@ def analyze_products_with_ai(
     client = OpenAI(api_key=api_key, timeout=45.0)
     products_payload = _serialize_products_for_prompt(df)
 
-    user_prompt = json.dumps(
-        {
-            "search_keyword": keyword,
-            "verified_pandas_summary": {
-                "valid_product_count": stats["valid_product_count"],
-                "min_price": stats["min_price_display"],
-                "average_price": stats["avg_price_display"],
-                "median_price": stats["median_price_display"],
-                "max_price": stats["max_price_display"],
-                "average_rating_excluding_missing": stats["avg_rating_display"],
-                "missing_rating_count": stats["missing_rating_count"],
-                "cheapest_verified": stats["cheapest_product"],
-                "highest_rated_verified": stats["highest_rated_product"],
-            },
-            "products": products_payload,
-        },
-        ensure_ascii=False,
-        indent=2,
-    )
+    user_prompt = _build_user_prompt(keyword, df, stats)
 
     last_error: Optional[Exception] = None
     for attempt in range(1, max_retries + 2):

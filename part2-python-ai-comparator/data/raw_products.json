@@ -1,33 +1,17 @@
 {
   "search_keyword": "Gaming Laptop",
-  "collected_at": "2026-12-19T21:40:08+03:00",
+  "collected_at": "2026-12-20T00:36:13+03:00",
   "sites_searched": [
     "N11",
     "Vatan Bilgisayar",
     "Teknosa"
   ],
   "screenshots": [
-    "screenshots/n11_20261219_213931.png",
-    "screenshots/vatan_20261219_213944.png",
-    "screenshots/teknosa_20261219_214005.png"
+    "screenshots/n11_20261220_003535.png",
+    "screenshots/vatan_20261220_003550.png",
+    "screenshots/teknosa_20261220_003610.png"
   ],
   "products": [
-    {
-      "source_site": "N11",
-      "product_name": "Coolcold AL5048 Ayarlanabilir Vakumlu Gaming Laptop Soğutucu",
-      "price_raw": "239,95 TL",
-      "rating": null,
-      "review_count": null,
-      "product_url": "https://www.n11.com/urun/coolcold-al5048-ayarlanabilir-vakumlu-gaming-laptop-sogutucu-1813305"
-    },
-    {
-      "source_site": "N11",
-      "product_name": "Gaming Laptop",
-      "price_raw": "215,95 TL",
-      "rating": null,
-      "review_count": null,
-      "product_url": "https://www.n11.com/bilgisayar/aksesuar-ve-yedek-parca/laptop-sogutucu?q=Gaming+Laptop"
-    },
     {
       "source_site": "N11",
       "product_name": "Casper Excalibur Gaming G870.1362-DF50X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6\" Dos Dizüstü Bilgisayar",
@@ -40,7 +24,7 @@
       "source_site": "N11",
       "product_name": "Casper Excalibur Gaming G870 G870.1362-AF50X-C i7-13620H 12 GB 1 TB SSD RTX5050 15.6\" Free Dos Dizüstü Bilgisayar",
       "price_raw": "71.099 TL",
-      "rating": 0.0,
+      "rating": null,
       "review_count": null,
       "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g870-g8701362-af50x-c-i7-13620h-12-gb-1-tb-ssd-rtx5050-156-free-dos-dizustu-bilgisayar-118843214"
     },
@@ -48,9 +32,25 @@
       "source_site": "N11",
       "product_name": "Casper Excalibur Gaming G915.1362-DF70X-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5070 16\" Free Dos Dizüstü Bilgisayar",
       "price_raw": "111.699 TL",
-      "rating": 0.0,
+      "rating": null,
       "review_count": null,
       "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g9151362-df70x-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5070-16-free-dos-dizustu-bilgisayar-96327997"
+    },
+    {
+      "source_site": "N11",
+      "product_name": "Casper Excalibur Gaming G870.1362-BVA0X-C i7-13620H 16 GB 500 GB NVMe SSD 6 GB RTX4050 15.6\" Dos Dizüstü Bilgisayar",
+      "price_raw": "59.990 TL",
+      "rating": null,
+      "review_count": null,
+      "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g8701362-bva0x-c-i7-13620h-16-gb-500-gb-nvme-ssd-6-gb-rtx4050-156-dos-dizustu-bilgisayar-75219770"
+    },
+    {
+      "source_site": "N11",
+      "product_name": "Casper Excalibur Gaming G870.1362-DF50A-C i7-13620H 32 GB 1 TB SSD 8 GB RTX5050 15.6\" W11H Dizüstü Bilgisayar",
+      "price_raw": "96.099 TL",
+      "rating": null,
+      "review_count": null,
+      "product_url": "https://www.n11.com/urun/casper-excalibur-gaming-g8701362-df50a-c-i7-13620h-32-gb-1-tb-ssd-8-gb-rtx5050-156-w11h-dizustu-bilgisayar-92006485"
     },
     {
       "source_site": "Vatan Bilgisayar",
@@ -94,43 +94,11 @@
     },
     {
       "source_site": "Teknosa",
-      "product_name": "Philips DST8030/70 Buharlı Ütü",
-      "price_raw": "6.999,00 TL",
-      "rating": null,
-      "review_count": null,
-      "product_url": "https://www.teknosa.com/philips-dst803070-buharli-utu-p-120170770?shopId=teknosa&gowitAdId=UFJPRFVDVHwwfDB8MHwwfE52THw0ZzF8MXwwfDB8NHxCaWd8fFdFQnw4LjAwfGQ1YzQ5YzFmLTY3NDktNGQ3NC1hMzFhLWU4NWMyMTkxYWZmOHxkNWM0OWMxZi02NzQ5LTRkNzQtYTMxYS1lODVjMjE5MWFmZjh8fDB8MjAyNi0xMi0xOVQxODozOTo1MFp8W118fHx8W12h853Lkly32A"
-    },
-    {
-      "source_site": "Teknosa",
-      "product_name": "Acer Aspire Lite Al15-32 N4500 FHD UMA 4GB Ram 128 SSD 15.6'' W11H Notebook",
-      "price_raw": "17.999,00 TL",
-      "rating": null,
-      "review_count": null,
-      "product_url": "https://www.teknosa.com/acer-aspire-lite-al15-32-n4500-fhd-uma-4gb-ram-128-ssd-156-w11h-notebook-p-100000063075?shopId=teknosa&gowitAdId=UFJPRFVDVHwwfDB8MHwwfE50MHw0ZHN8MXwwfDB8NHw2SG44RDh8fFdFQnwxMC4wMHxkNWM0OWMxZi02NzQ5LTRkNzQtYTMxYS1lODVjMjE5MWFmZjh8ZDVjNDljMWYtNjc0OS00ZDc0LWEzMWEtZTg1YzIxOTFhZmY4fHwwfDIwMjYtMTItMTlUMTg6Mzk6NTBafFtdfHx8fFtdUcPqv05IbDM"
-    },
-    {
-      "source_site": "Teknosa",
-      "product_name": "Xiaomi 18 Pro Max 12GB/512GB Siyah Akıllı Telefon",
-      "price_raw": "139.999,00 TL",
-      "rating": null,
-      "review_count": null,
-      "product_url": "https://www.teknosa.com/xiaomi-18-pro-max-12gb512gb-siyah-akilli-telefon-p-100000066640?shopId=teknosa&gowitAdId=UFJPRFVDVHwwfDB8MHwwfE9Nanw0ZUZ8MXwwfDB8NHw4WkJhVUZ8fFdFQnw3LjAwfGQ1YzQ5YzFmLTY3NDktNGQ3NC1hMzFhLWU4NWMyMTkxYWZmOHxkNWM0OWMxZi02NzQ5LTRkNzQtYTMxYS1lODVjMjE5MWFmZjh8fDB8MjAyNi0xMi0xOVQxODozOTo1MFp8W118fHx8W10PfoSm3ksiTA"
-    },
-    {
-      "source_site": "Teknosa",
-      "product_name": "Acer Aspire Lite AL16-54 C5120 16\" FHD 16GB RAM 512GB SSD Windows 11 Notebook",
-      "price_raw": "41.999,00 TL",
-      "rating": null,
-      "review_count": null,
-      "product_url": "https://www.teknosa.com/acer-aspire-lite-al16-54-c5120-16-fhd-16gb-ram-512gb-ssd-windows-11-notebook-p-100000065662?shopId=teknosa&gowitAdId=UFJPRFVDVHwwfDB8MHwwfE50MHw0ZHN8MXwwfDB8NHw3TTR6Wnh8fFdFQnwxMC4wMHxkNWM0OWMxZi02NzQ5LTRkNzQtYTMxYS1lODVjMjE5MWFmZjh8ZDVjNDljMWYtNjc0OS00ZDc0LWEzMWEtZTg1YzIxOTFhZmY4fHwwfDIwMjYtMTItMTlUMTg6Mzk6NTBafFtdfHx8fFtd6qJYbxRpHqY"
-    },
-    {
-      "source_site": "Teknosa",
       "product_name": "Acer Nitro Lite NL16-71G I5-13420H 8GB RAM  512GB SSD RTX3050 15.6'' 165HZ W11H Gaming Notebook",
       "price_raw": "45.999,00 TL",
       "rating": null,
       "review_count": null,
-      "product_url": "https://www.teknosa.com/acer-nitro-lite-nl16-71g-i5-13420h-8gb-ram-512gb-ssd-rtx3050-156-165hz-w11h-gaming-notebook-p-100000064261?shopId=teknosa&gowitAdId=UFJPRFVDVHwwfDB8MHwwfE50MHw0ZHN8MXwwfDB8NHw3Mm1LWEZ8fFdFQnwxMC4wMHxkNWM0OWMxZi02NzQ5LTRkNzQtYTMxYS1lODVjMjE5MWFmZjh8ZDVjNDljMWYtNjc0OS00ZDc0LWEzMWEtZTg1YzIxOTFhZmY4fHwwfDIwMjYtMTItMTlUMTg6Mzk6NTBafFtdfHx8fFtdYhxGKv2-M0k"
+      "product_url": "https://www.teknosa.com/acer-nitro-lite-nl16-71g-i5-13420h-8gb-ram-512gb-ssd-rtx3050-156-165hz-w11h-gaming-notebook-p-100000064261"
     }
   ]
 }

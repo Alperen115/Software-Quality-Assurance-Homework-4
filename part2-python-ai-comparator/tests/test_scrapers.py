@@ -44,12 +44,13 @@ class _Fake:
     def __init__(self, name, n, fail=False):
         self.SITE_NAME, self.n, self.fail, self.screenshot_path = name, n, fail, f"screenshots/{name}.png"
 
-    def run(self, keyword):
+    def run(self, keyword, limit=None):
         if self.fail:
             raise RuntimeError("CAPTCHA")
+        n = self.n if limit is None else min(self.n, limit)
         return [{"source_site": self.SITE_NAME, "product_name": f"{self.SITE_NAME} {i}", "price_raw": "10.000 TL",
                  "rating": None, "review_count": None, "product_url": f"https://{self.SITE_NAME}.com/{i}"}
-                for i in range(self.n)]
+                for i in range(n)]
 
 
 def _patch(monkeypatch, sites, backup):
@@ -91,3 +92,25 @@ def test_main_falls_back_when_openai_unavailable(monkeypatch, tmp_path, capsys):
     out = capsys.readouterr().out
     assert "Offline" in out or "offline" in out
     assert (tmp_path / "output" / "comparison_report.html").exists()
+
+
+class _Named:
+    def __init__(self, site, names):
+        self.SITE_NAME, self.names, self.screenshot_path = site, names, f"screenshots/{site}.png"
+
+    def run(self, keyword, limit=None):
+        return [{"source_site": self.SITE_NAME, "product_name": n, "price_raw": "50.000 TL", "rating": None,
+                 "review_count": None, "product_url": f"https://{self.SITE_NAME}.com/{i}"}
+                for i, n in enumerate(self.names[:limit])]
+
+
+def test_runner_applies_gaming_rule_on_combined_list(monkeypatch, tmp_path):
+    """Az gaming ürünlü site (Teknosa gibi) yüzünden oyun kuralı devre dışı kalmamalı."""
+    a = _Named("A", [f"Asus TUF Gaming F{i} RTX4060" for i in range(5)])
+    b = _Named("B", [f"MSI Katana Gaming {i} RTX4050" for i in range(5)])
+    c = _Named("C", ["Acer Aspire Lite N4500 4GB", "Apple Pencil USB-C Kalem", "Acer Nitro Lite RTX3050"])
+    _patch(monkeypatch, [a, b, c], _Fake("D", 5))
+    out = runner.collect_products("Gaming Laptop", output_json=tmp_path / "raw.json")
+    names = [p["product_name"] for p in json.loads(out.read_text(encoding="utf-8"))["products"]]
+    assert len(names) == 11 and "Acer Nitro Lite RTX3050" in names
+    assert not any("Aspire" in n or "Pencil" in n for n in names)
