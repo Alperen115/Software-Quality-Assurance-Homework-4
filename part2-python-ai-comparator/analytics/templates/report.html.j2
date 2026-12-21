@@ -166,6 +166,81 @@
       page-break-inside: avoid;
     }
 
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 14px 0;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .chart-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      page-break-inside: avoid;
+    }
+    .chart-title {
+      font-size: 8.4pt;
+      font-weight: 800;
+      color: #0F172A;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+    .chart-sub {
+      font-size: 7pt;
+      color: #64748B;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .chart-svg {
+      display: block;
+      margin: 2px auto 8px auto;
+    }
+    .chart-legend {
+      width: 100%;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 7.4pt;
+    }
+    .chart-legend li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 2.5px 0;
+      border-top: 1px solid #E2E8F0;
+    }
+    .chart-legend li:first-child { border-top: none; }
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .legend-label {
+      color: #334155;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .legend-val {
+      font-weight: 700;
+      color: #0F172A;
+      white-space: nowrap;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -404,6 +479,42 @@
       {% endfor %}
     </tbody>
   </table>
+
+  {% if pie_charts %}
+  <div class="chart-grid">
+    {% for chart in pie_charts %}
+    <div class="chart-card">
+      <div class="chart-title">{{ chart.title }}</div>
+      <div class="chart-sub">{{ chart.subtitle }}</div>
+      <svg class="chart-svg" viewBox="0 0 160 160" width="132" height="132" role="img" aria-label="{{ chart.title }}">
+        {% for s in chart.slices %}
+          {% if s.is_full_circle %}
+            <circle cx="80" cy="80" r="66" fill="{{ s.color }}" stroke="#FFFFFF" stroke-width="2"/>
+          {% else %}
+            <path d="{{ s.path_d }}" fill="{{ s.color }}" stroke="#FFFFFF" stroke-width="2">
+              <title>{{ s.label }}: {{ s.count }} ({{ s.pct }})</title>
+            </path>
+          {% endif %}
+          {% if s.show_inner_label %}
+            <text x="{{ s.label_x }}" y="{{ s.label_y }}" text-anchor="middle" dominant-baseline="central" fill="#FFFFFF" font-size="10.5" font-weight="700">{{ s.pct_short }}</text>
+          {% endif %}
+        {% endfor %}
+      </svg>
+      <ul class="chart-legend">
+        {% for s in chart.slices %}
+        <li>
+          <span class="legend-left">
+            <span class="legend-dot" style="background:{{ s.color }};"></span>
+            <span class="legend-label" title="{{ s.label }}">{{ s.label }}</span>
+          </span>
+          <span class="legend-val">{{ s.count }} ({{ s.pct }})</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
 
   <!-- SECTION 3: PRODUCT COMPARISON TABLE -->
   <h2 class="sec-title"><span class="sec-num">03</span> Product Comparison Table (Sorted by Price)</h2>

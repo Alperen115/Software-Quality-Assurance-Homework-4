@@ -141,3 +141,7 @@ def test_report_generation_contains_all_5_mandatory_sections(tmp_path):
     assert "Three Recommended Products" in content
     assert "Final Conclusion" in content
     assert "Not Available" in content
+    assert "<svg" in content
+    assert "Products by E-Commerce Site" in content
+    assert "Price Tier Distribution" in content
+    assert "Data Completeness" in content
